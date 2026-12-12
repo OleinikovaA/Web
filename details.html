@@ -126,6 +126,116 @@
                 </tbody>
             </table>
         </section>
+
+        <section id="feedback" aria-labelledby="feedback-heading">
+            <h2 id="feedback-heading">Відгук та запит на консультацію</h2>
+            <p>Залиште свій відгук про пристрій або замовте консультацію спеціаліста щодо вибору модифікації.</p>
+
+            <form id="visitor-feedback-form" action="./details.html" method="get">
+                <p>
+                    <label for="visitor-name">Ваше ім'я:</label>
+                    <input
+                            type="text"
+                            id="visitor-name"
+                            name="visitorName"
+                            autocomplete="name"
+                            required
+                            minlength="2"
+                            maxlength="50"
+                    />
+                </p>
+
+                <p>
+                    <label for="visitor-email">Електронна пошта:</label>
+                    <input
+                            type="email"
+                            id="visitor-email"
+                            name="visitorEmail"
+                            autocomplete="email"
+                            required
+                    />
+                </p>
+
+                <p>
+                    <label for="visitor-phone">Контактний телефон:</label>
+                    <input
+                            type="tel"
+                            id="visitor-phone"
+                            name="visitorPhone"
+                            autocomplete="tel"
+                            pattern="\+380[0-9]{9}"
+                            aria-describedby="phone-hint"
+                    />
+                </p>
+                <p id="phone-hint">Необов'язково. Для замовлення дзвінка вкажіть номер у форматі +380XXXXXXXXX (наприклад, +380671234567).</p>
+
+                <p>
+                    <label for="call-time">Зручний час для дзвінка:</label>
+                    <input
+                            type="time"
+                            id="call-time"
+                            name="preferredCallTime"
+                            min="09:00"
+                            max="20:00"
+                            aria-describedby="call-time-hint"
+                    />
+                </p>
+                <p id="call-time-hint">Необов'язково. Консультації проводяться щодня з 09:00 до 20:00.</p>
+
+                <p>
+                    <label for="interested-mod">Модифікація, що цікавить:</label>
+                    <input
+                            type="text"
+                            id="interested-mod"
+                            name="modification"
+                            list="modifications-list"
+                            aria-describedby="mod-list-hint"
+                    />
+                    <datalist id="modifications-list">
+                        <option value="iPhone 16 Pro 128 GB"></option>
+                        <option value="iPhone 16 Pro 256 GB"></option>
+                        <option value="iPhone 16 Pro 512 GB"></option>
+                        <option value="iPhone 16 Pro 1 TB"></option>
+                    </datalist>
+                </p>
+                <p id="mod-list-hint">Оберіть варіант зі списку підказок або введіть іншу бажану конфігурацію.</p>
+
+                <fieldset>
+                    <legend>Оцінка пристрою (від 1 до 5)</legend>
+                    <label><input type="radio" name="rating" value="1" required /> 1</label>
+                    <label><input type="radio" name="rating" value="2" /> 2</label>
+                    <label><input type="radio" name="rating" value="3" /> 3</label>
+                    <label><input type="radio" name="rating" value="4" /> 4</label>
+                    <label><input type="radio" name="rating" value="5" /> 5</label>
+                </fieldset>
+
+                <p>
+                    <label for="visitor-comment">Коментар або запитання:</label>
+                    <textarea
+                            id="visitor-comment"
+                            name="comment"
+                            rows="4"
+                            cols="45"
+                            required
+                            minlength="10"
+                            maxlength="500"
+                            aria-describedby="comment-hint"
+                    ></textarea>
+                </p>
+                <p id="comment-hint">Напишіть враження від користування або запитання консультанту (від 10 до 500 символів).</p>
+
+                <p>
+                    <label for="publish-consent">
+                        <input type="checkbox" id="publish-consent" name="consent" value="accepted" required />
+                        Погоджуюся з правилами публікації відгуків та обробкою контактних даних
+                    </label>
+                </p>
+
+                <p>
+                    <button type="submit">Надіслати відгук</button>
+                </p>
+            </form>
+        </section>
     </article>
 </main>
 
