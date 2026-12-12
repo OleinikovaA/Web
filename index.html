@@ -1,59 +1,206 @@
 <!DOCTYPE html>
-<html lang="uk" data-owner="Олейнікова Ангеліна">
+<html lang="uk">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lab1 — Олейнікова Ангеліна, ІН-42</title>
-    <meta name="description" content="Лабораторна робота 1. Налаштування середовища розробки: VS Code, Live Server, DevTools." />
-    <link rel="stylesheet" href="./styles/style.css" />
-    <script defer src="./scripts/main.js"></script>
+    <meta name="description" content="Каталог сучасних гаджетів та електроніки: смартфони, ноутбуки, навушники та аксесуари." />
+    <title>TechCatalog — Каталог гаджетів та техніки | Олейнікова Ангеліна, ІН-42</title>
 </head>
 <body>
-<header class="site-header">
-    <h1>⚡ Олейнікова Ангеліна — ІН-42</h1>
-    <p class="subtitle">Лабораторна робота №1. Налаштування середовища розробки: VS Code, Live Server, DevTools</p>
+<header id="top">
+    <h1>⚡ TechCatalog — Каталог гаджетів та техніки</h1>
+    <p>Актуальні пристрої, характеристики та огляд сучасної електроніки</p>
+    <nav aria-label="Головна навігація">
+        <ul>
+            <li><a href="#filters">Пошук та фільтри</a></li>
+            <li><a href="#catalog">Каталог пристроїв</a></li>
+            <li><a href="#about-author">Про проєкт та автора</a></li>
+            <li><a href="#contacts">Контакти</a></li>
+        </ul>
+    </nav>
 </header>
 
 <main>
-    <section class="card profile" id="profile">
-        <div class="avatar">
-            <img src="./assets/img/avatar.jpg" width="220" height="300" alt="Аватар: Олейнікова Ангеліна" />
-        </div>
-        <div class="info">
-            <h2>Про мене</h2>
-            <ul>
-                <li><strong>ПІБ:</strong> Олейнікова Ангеліна</li>
-                <li><strong>Група:</strong> ІН-42</li>
-                <li><strong>Мій унікальний колір-акцент:</strong> <span class="accent-preview"> #69F0AE</span></li>
-                <li><strong>Улюблений інструмент розробника:</strong> DevTools</li>
-                <li><strong>Fun fact:</strong> Маю кота Ваську</li>
-            </ul>
-        </div>
+    <section id="filters" aria-labelledby="filters-heading">
+        <h2 id="filters-heading">Фільтрація та пошук пристроїв</h2>
+        <form action="#catalog" method="get">
+            <p>
+                <label for="search-input">Назва пристрою:</label>
+                <input type="search" id="search-input" name="q" placeholder="Наприклад, MacBook або Sony..." />
+            </p>
+            <p>
+                <label for="category-select">Категорія гаджета:</label>
+                <select id="category-select" name="category">
+                    <option value="all">Усі категорії</option>
+                    <option value="smartphone">Телефон</option>
+                    <option value="laptop">Ноутбук</option>
+                    <option value="headphones">Навушники</option>
+                    <option value="smartwatch">Смарт-годинник</option>
+                    <option value="tablet">Планшет</option>
+                    <option value="audio">Акустика</option>
+                </select>
+            </p>
+            <p>
+                <label for="sort-select">Сортування за ціною:</label>
+                <select id="sort-select" name="sort">
+                    <option value="default">За замовчуванням</option>
+                    <option value="price-asc">Від дешевших до дорожчих</option>
+                    <option value="price-desc">Від дорожчих до дешевших</option>
+                </select>
+            </p>
+            <button type="submit">Застосувати фільтри</button>
+            <button type="reset">Скинути</button>
+        </form>
     </section>
 
-    <section class="card about" id="about">
-        <h2>Мій перший компонент UI</h2>
-        <p>
-            Цей компонент стилізовано моїм індивідуальним кольором-акцентом і містить мій унікальний ідентифікатор сторінки,
-            який генерується у <code>main.js</code> при завантаженні.
-        </p>
-        <div class="badge" id="pageIdBadge" title="Згенерований ID сторінки"></div>
+    <section id="catalog" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">Список пристроїв</h2>
+        <ul>
+            <li>
+                <article id="device-1" class="device-card">
+                    <h3>Apple iPhone 16 Pro</h3>
+                    <img
+                            src="./assets/img/phone.jpg"
+                            srcset="./assets/img/phone.jpg 400w, ./assets/img/phone.jpg 800w"
+                            sizes="(max-width: 600px) 100vw, 400px"
+                            width="400"
+                            height="300"
+                            alt="Смартфон Apple iPhone 16 Pro у титановому корпусі"
+                            title="Apple iPhone 16 Pro"
+                            fetchpriority="high"
+                    />
+                    <p><strong>Категорія:</strong> Телефон</p>
+                    <p><strong>Ціна:</strong> <data value="54999">54 999 грн</data></p>
+                    <p><strong>Рік випуску:</strong> <time datetime="2024">2024</time></p>
+                    <p><strong>Ключові характеристики:</strong> Екран 6.3" OLED 120 Гц, чип A18 Pro, 256 ГБ пам'яті, камера 48 Мп.</p>
+                    <p>Флагманський смартфон із титановою рамкою, підтримкою запису відео 4K 120 к/с та автономністю до 27 годин.</p>
+                </article>
+            </li>
+
+            <li>
+                <article id="device-2" class="device-card">
+                    <h3>Apple MacBook Air 13 M3</h3>
+                    <img
+                            src="./assets/img/laptop.jpg"
+                            srcset="./assets/img/laptop.jpg 400w, ./assets/img/laptop.jpg 800w"
+                            sizes="(max-width: 600px) 100vw, 400px"
+                            width="400"
+                            height="300"
+                            alt="Ультрабук Apple MacBook Air 13 на процесорі M3"
+                            title="Apple MacBook Air 13 M3"
+                            loading="lazy"
+                    />
+                    <p><strong>Категорія:</strong> Ноутбук</p>
+                    <p><strong>Ціна:</strong> <data value="49500">49 500 грн</data></p>
+                    <p><strong>Рік випуску:</strong> <time datetime="2024">2024</time></p>
+                    <p><strong>Ключові характеристики:</strong> Дисплей 13.6" Liquid Retina, 16 ГБ ОЗП, SSD 512 ГБ, вага 1.24 кг.</p>
+                    <p>Тонкий та безшумний ультрабук без активного охолодження, ідеальний для програмування та роботи в дорозі.</p>
+                </article>
+            </li>
+
+            <li>
+                <article id="device-3" class="device-card">
+                    <h3>Sony WH-1000XM5</h3>
+                    <img
+                            src="./assets/img/headphones.jpg"
+                            srcset="./assets/img/headphones.jpg 400w, ./assets/img/headphones.jpg 800w"
+                            sizes="(max-width: 600px) 100vw, 400px"
+                            width="400"
+                            height="300"
+                            alt="Повнорозмірні бездротові навушники Sony WH-1000XM5 чорного кольору"
+                            title="Sony WH-1000XM5"
+                            loading="lazy"
+                    />
+                    <p><strong>Категорія:</strong> Навушники</p>
+                    <p><strong>Ціна:</strong> <data value="13999">13 999 грн</data></p>
+                    <p><strong>Рік випуску:</strong> <time datetime="2022">2022</time></p>
+                    <p><strong>Ключові характеристики:</strong> Bluetooth 5.2, кодек LDAC, активне шумозаглушення, до 30 годин роботи.</p>
+                    <p>Повнорозмірні навушники з інтелектуальним шумозаглушенням на базі двох процесорів та підтримкою швидкої зарядки.</p>
+                </article>
+            </li>
+
+            <li>
+                <article id="device-4" class="device-card">
+                    <h3>Garmin Venu 3</h3>
+                    <img
+                            src="./assets/img/watch.jpg"
+                            srcset="./assets/img/watch.jpg 400w, ./assets/img/watch.jpg 800w"
+                            sizes="(max-width: 600px) 100vw, 400px"
+                            width="400"
+                            height="300"
+                            alt="Смарт-годинник Garmin Venu 3 з круглим AMOLED-дисплеєм"
+                            title="Garmin Venu 3"
+                            loading="lazy"
+                    />
+                    <p><strong>Категорія:</strong> Смарт-годинник</p>
+                    <p><strong>Ціна:</strong> <data value="18499">18 499 грн</data></p>
+                    <p><strong>Рік випуску:</strong> <time datetime="2023">2023</time></p>
+                    <p><strong>Ключові характеристики:</strong> Екран 1.4" AMOLED, GPS, пульсоксиметр, водозахист 5 ATM, до 14 днів батареї.</p>
+                    <p>Спортивний смарт-годинник із детальним моніторингом сну, рівня енергії організму та вбудованим динаміком для дзвінків.</p>
+                </article>
+            </li>
+
+            <li>
+                <article id="device-5" class="device-card">
+                    <h3>Samsung Galaxy Tab S9</h3>
+                    <img
+                            src="./assets/img/tablet.jpg"
+                            srcset="./assets/img/tablet.jpg 400w, ./assets/img/tablet.jpg 800w"
+                            sizes="(max-width: 600px) 100vw, 400px"
+                            width="400"
+                            height="300"
+                            alt="Планшет Samsung Galaxy Tab S9 зі стилусом S Pen"
+                            title="Samsung Galaxy Tab S9"
+                            loading="lazy"
+                    />
+                    <p><strong>Категорія:</strong> Планшет</p>
+                    <p><strong>Ціна:</strong> <data value="32999">32 999 грн</data></p>
+                    <p><strong>Рік випуску:</strong> <time datetime="2023">2023</time></p>
+                    <p><strong>Ключові характеристики:</strong> Екран 11" Dynamic AMOLED 2X, Snapdragon 8 Gen 2, захист IP68, стилус S Pen.</p>
+                    <p>Захищений від води та пилу планшет із яскравим дисплеєм 120 Гц та електронним пером у комплекті для нотаток і графіки.</p>
+                </article>
+            </li>
+
+            <li>
+                <article id="device-6" class="device-card">
+                    <h3>JBL Charge 5</h3>
+                    <img
+                            src="./assets/img/speaker.jpg"
+                            srcset="./assets/img/speaker.jpg 400w, ./assets/img/speaker.jpg 800w"
+                            sizes="(max-width: 600px) 100vw, 400px"
+                            width="400"
+                            height="300"
+                            alt="Портативна Bluetooth-колонка JBL Charge 5"
+                            title="JBL Charge 5"
+                            loading="lazy"
+                    />
+                    <p><strong>Категорія:</strong> Акустика</p>
+                    <p><strong>Ціна:</strong> <data value="6499">6 499 грн</data></p>
+                    <p><strong>Рік випуску:</strong> <time datetime="2021">2021</time></p>
+                    <p><strong>Ключові характеристики:</strong> Потужність 40 Вт, Bluetooth 5.1, захист IP67, функція Powerbank, до 20 годин роботи.</p>
+                    <p>Портативна акустична система з насиченими басами, захистом від води та можливістю заряджати смартфон через USB.</p>
+                </article>
+            </li>
+        </ul>
     </section>
 
-    <section class="card checklist" id="checklist">
-        <h2>Чекліст для перевірки</h2>
-        <ol>
-            <li>Документ має індивідуальний title із моїми ПІБ і групою.</li>
-            <li>Задано персональний колір-акцент (CSS змінна <code>--accent</code>).</li>
-            <li>Виводиться мій унікальний ідентифікатор сторінки (генерується у JS).</li>
-            <li>На сторінці є мій аватар або заглушка.</li>
-            <li>У консолі є персональне вітання.</li>
-        </ol>
-    </section>
+    <aside id="about-author" aria-labelledby="aside-heading">
+        <h2 id="aside-heading">Додаткова інформація</h2>
+        <article>
+            <h3>Про розробницю каталогу</h3>
+            <p>
+                Проєкт виконано в межах курсу «Клієнтські технології Web-програмування».
+                Авторка: <strong>Олейнікова Ангеліна</strong>, студентка групи <strong>ІН-42</strong>.
+            </p>
+            <p>Предметна область (варіант №9): огляд і порівняння сучасної споживчої електроніки.</p>
+        </article>
+    </aside>
 </main>
 
-<footer class="site-footer">
-    <small>&copy; <span id="currentYear"></span> ЛР1, Клієнтські технології вебпрограмування.</small>
+<footer id="contacts">
+    <p>Контактний email: <a href="mailto:lisavles2003@gmail.com">lisavles2003@gmail.com</a></p>
+    <p>&copy; <time datetime="2026">2026</time> TechCatalog — Лабораторна робота №2. Усі права захищено.</p>
+    <p><a href="#top">Повернутися на початок сторінки</a></p>
 </footer>
 </body>
 </html>
