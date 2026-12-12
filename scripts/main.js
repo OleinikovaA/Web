@@ -25,7 +25,7 @@ function setAccentPreview() {
 }
 
 function helloConsole(id) {
-  console.log(`${emoji} Вітаю! Це моя ЛР1. Студент(ка): ${studentName}, група: ${group}. Унікальний ID: ${id}`);
+  console.log(`${emoji} Вітаю! Це моя ЛР1. Студентка: ${studentName}, група: ${group}. Унікальний ID: ${id}`);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
