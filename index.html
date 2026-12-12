@@ -4,23 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Каталог сучасних гаджетів та електроніки: смартфони, ноутбуки, навушники та аксесуари." />
-    <title>TechCatalog — Каталог гаджетів та техніки | Олейнікова Ангеліна, ІН-42</title>
+    <link rel="icon" href="./favicon.ico" />
+    <title>Каталог пристроїв — TechCatalog</title>
 </head>
 <body>
 <header id="top">
-    <h1>⚡ TechCatalog — Каталог гаджетів та техніки</h1>
-    <p>Актуальні пристрої, характеристики та огляд сучасної електроніки</p>
-    <nav aria-label="Головна навігація">
+    <p><strong>⚡ TechCatalog</strong> — Каталог гаджетів та техніки</p>
+    <nav aria-label="Основна навігація">
         <ul>
-            <li><a href="#filters">Пошук та фільтри</a></li>
-            <li><a href="#catalog">Каталог пристроїв</a></li>
-            <li><a href="#about-author">Про проєкт та автора</a></li>
-            <li><a href="#contacts">Контакти</a></li>
+            <li><a href="./index.html" aria-current="page">Каталог</a></li>
+            <li><a href="./about.html">Про проєкт</a></li>
         </ul>
     </nav>
 </header>
 
 <main>
+    <h1>Каталог гаджетів та техніки</h1>
+
     <section id="filters" aria-labelledby="filters-heading">
         <h2 id="filters-heading">Фільтрація та пошук пристроїв</h2>
         <form action="#catalog" method="get">
@@ -58,7 +58,7 @@
         <ul>
             <li>
                 <article id="device-1" class="device-card">
-                    <h3>Apple iPhone 16 Pro</h3>
+                    <h3><a href="./details.html">Apple iPhone 16 Pro</a></h3>
                     <img
                             src="./assets/img/phone.jpg"
                             srcset="./assets/img/phone.jpg 400w, ./assets/img/phone.jpg 800w"
@@ -79,7 +79,7 @@
 
             <li>
                 <article id="device-2" class="device-card">
-                    <h3>Apple MacBook Air 13 M3</h3>
+                    <h3><a href="./details.html">Apple MacBook Air 13 M3</a></h3>
                     <img
                             src="./assets/img/laptop.jpg"
                             srcset="./assets/img/laptop.jpg 400w, ./assets/img/laptop.jpg 800w"
@@ -100,7 +100,7 @@
 
             <li>
                 <article id="device-3" class="device-card">
-                    <h3>Sony WH-1000XM5</h3>
+                    <h3><a href="./details.html">Sony WH-1000XM5</a></h3>
                     <img
                             src="./assets/img/headphones.jpg"
                             srcset="./assets/img/headphones.jpg 400w, ./assets/img/headphones.jpg 800w"
@@ -121,7 +121,7 @@
 
             <li>
                 <article id="device-4" class="device-card">
-                    <h3>Garmin Venu 3</h3>
+                    <h3><a href="./details.html">Garmin Venu 3</a></h3>
                     <img
                             src="./assets/img/watch.jpg"
                             srcset="./assets/img/watch.jpg 400w, ./assets/img/watch.jpg 800w"
@@ -142,7 +142,7 @@
 
             <li>
                 <article id="device-5" class="device-card">
-                    <h3>Samsung Galaxy Tab S9</h3>
+                    <h3><a href="./details.html">Samsung Galaxy Tab S9</a></h3>
                     <img
                             src="./assets/img/tablet.jpg"
                             srcset="./assets/img/tablet.jpg 400w, ./assets/img/tablet.jpg 800w"
@@ -163,7 +163,7 @@
 
             <li>
                 <article id="device-6" class="device-card">
-                    <h3>JBL Charge 5</h3>
+                    <h3><a href="./details.html">JBL Charge 5</a></h3>
                     <img
                             src="./assets/img/speaker.jpg"
                             srcset="./assets/img/speaker.jpg 400w, ./assets/img/speaker.jpg 800w"
@@ -183,23 +183,11 @@
             </li>
         </ul>
     </section>
-
-    <aside id="about-author" aria-labelledby="aside-heading">
-        <h2 id="aside-heading">Додаткова інформація</h2>
-        <article>
-            <h3>Про розробницю каталогу</h3>
-            <p>
-                Проєкт виконано в межах курсу «Клієнтські технології Web-програмування».
-                Авторка: <strong>Олейнікова Ангеліна</strong>, студентка групи <strong>ІН-42</strong>.
-            </p>
-            <p>Предметна область (варіант №9): огляд і порівняння сучасної споживчої електроніки.</p>
-        </article>
-    </aside>
 </main>
 
-<footer id="contacts">
-    <p>Контактний email: <a href="mailto:lisavles2003@gmail.com">lisavles2003@gmail.com</a></p>
-    <p>&copy; <time datetime="2026">2026</time> TechCatalog — Лабораторна робота №2. Усі права захищено.</p>
+<footer>
+    <p>Контактний email: <a href="mailto:Angel0707@i.ua">Angel0707@i.ua</a></p>
+    <p>&copy; <time datetime="2026">2026</time> TechCatalog — Олейнікова Ангеліна, група ІН-42.</p>
     <p><a href="#top">Повернутися на початок сторінки</a></p>
 </footer>
 </body>
