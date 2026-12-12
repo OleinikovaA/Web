@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Редагування характеристик та вартості пристрою Apple iPhone 16 Pro в каталозі TechCatalog." />
+    <link rel="icon" href="./favicon.ico" />
+    <title>Редагування: Apple iPhone 16 Pro — TechCatalog</title>
+</head>
+<body>
+<header id="top">
+    <p><strong>⚡ TechCatalog</strong> — Каталог гаджетів та техніки</p>
+    <nav aria-label="Основна навігація">
+        <ul>
+            <li><a href="./index.html">Каталог</a></li>
+            <li><a href="./about.html">Про проєкт</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <nav aria-label="Хлібні крихти">
+        <ol>
+            <li><a href="./admin.html">Адміністрування</a></li>
+            <li aria-current="page">Редагування: Apple iPhone 16 Pro</li>
+        </ol>
+    </nav>
+
+    <p><a href="./admin.html">&larr; Повернутися до адміністрування</a></p>
+
+    <h1>Редагування пристрою: Apple iPhone 16 Pro</h1>
+
+    <form id="admin-edit-form" action="./admin.html" method="get">
+        <input type="hidden" name="id" value="device-1" />
+
+        <fieldset>
+            <legend>Основні дані пристрою</legend>
+
+            <p>
+                <label for="edit-title">Назва пристрою:</label>
+                <input
+                        type="text"
+                        id="edit-title"
+                        name="title"
+                        value="Apple iPhone 16 Pro"
+                        required
+                        minlength="3"
+                        maxlength="80"
+                        aria-describedby="edit-title-hint"
+                />
+            </p>
+            <p id="edit-title-hint">Введіть повну назву моделі від 3 до 80 символів.</p>
+
+            <p>
+                <label for="edit-model-code">Код моделі (артикул):</label>
+                <input
+                        type="text"
+                        id="edit-model-code"
+                        name="modelCode"
+                        value="AP-1601"
+                        required
+                        pattern="[A-Z]{2}-[0-9]{4}"
+                        aria-describedby="edit-code-hint"
+                />
+            </p>
+            <p id="edit-code-hint">Формат: дві великі латинські літери, дефіс і чотири цифри (наприклад, AP-1601).</p>
+
+            <p>
+                <label for="edit-category">Категорія:</label>
+                <select id="edit-category" name="category" required>
+                    <option value="">— Оберіть категорію —</option>
+                    <option value="smartphone" selected>Телефон</option>
+                    <option value="laptop">Ноутбук</option>
+                    <option value="headphones">Навушники</option>
+                    <option value="smartwatch">Смарт-годинник</option>
+                    <option value="tablet">Планшет</option>
+                    <option value="audio">Акустика</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="edit-price">Ціна, грн:</label>
+                <input
+                        type="number"
+                        id="edit-price"
+                        name="price"
+                        value="54999.00"
+                        required
+                        min="1"
+                        max="500000"
+                        step="0.01"
+                        aria-describedby="edit-price-hint"
+                />
+            </p>
+            <p id="edit-price-hint">Числове значення від 1 до 500 000 грн із точністю до двох знаків після коми.</p>
+
+            <p>
+                <label for="edit-release-date">Дата випуску / додавання:</label>
+                <input
+                        type="date"
+                        id="edit-release-date"
+                        name="releaseDate"
+                        value="2024-09-20"
+                        required
+                        min="2020-01-01"
+                        max="2027-12-31"
+                        aria-describedby="edit-date-hint"
+                />
+            </p>
+            <p id="edit-date-hint">Допустимий діапазон дат: від 01.01.2020 до 31.12.2027.</p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Зображення, опис та наявність</legend>
+
+            <p>
+                <label for="edit-image">Оновити фотографію пристрою:</label>
+                <input
+                        type="file"
+                        id="edit-image"
+                        name="imageFile"
+                        accept="image/jpeg,image/webp,image/avif"
+                        aria-describedby="edit-image-hint"
+                />
+            </p>
+            <p id="edit-image-hint">Поточне фото: phone.jpg. Залиште поле порожнім, якщо змінювати не потрібно.</p>
+
+            <p>
+                <label for="edit-description">Ключові характеристики та опис:</label>
+                <textarea
+                        id="edit-description"
+                        name="description"
+                        rows="4"
+                        cols="45"
+                        required
+                        minlength="15"
+                        maxlength="500"
+                        aria-describedby="edit-desc-hint"
+                >Екран 6.3" OLED 120 Гц, чип A18 Pro, 256 ГБ пам'яті, камера 48 Мп. Флагманський смартфон із титановою рамкою та записом відео 4K 120 к/с.</textarea>
+            </p>
+            <p id="edit-desc-hint">Опишіть параметри екрана, процесора, пам'яті та автономності (від 15 до 500 символів).</p>
+
+            <p>
+                <label for="edit-in-stock">
+                    <input type="checkbox" id="edit-in-stock" name="inStock" value="true" checked />
+                    Є в наявності в каталозі
+                </label>
+            </p>
+        </fieldset>
+
+        <p>
+            <button type="submit">Зберегти зміни</button>
+            <button type="reset">Скасувати зміни</button>
+        </p>
+    </form>
+</main>
+
+<footer>
+    <p>Контактний email: <a href="mailto:Angel0707@i.ua">Angel0707@i.ua</a></p>
+    <p>
+        <a href="./admin.html">Адміністрування</a> |
+        <a href="#top">Повернутися на початок сторінки</a>
+    </p>
+    <p>&copy; <time datetime="2026">2026</time> TechCatalog — Олейнікова Ангеліна, група ІН-42.</p>
+</footer>
+</body>
+</html>
