@@ -18,6 +18,10 @@
                 <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
             </ul>
         </nav>
+        <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
+            <input class="site-header__search-input" type="search" name="q" aria-label="Швидкий пошук по каталогу" placeholder="Пошук пристрою..." />
+            <button class="site-header__search-btn" type="submit">Знайти</button>
+        </form>
     </div>
 </header>
 
@@ -47,42 +51,72 @@
                 <td>Телефон</td>
                 <td class="data-table__num"><data value="54999">54 999</data></td>
                 <td><span class="device-card__status" data-in-stock="true">Є в наявності</span></td>
-                <td><a href="./admin-edit.html">Редагувати Apple iPhone 16 Pro</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html">Редагувати</a>
+                        <a href="./details.html">Переглянути</a>
+                    </div>
+                </td>
             </tr>
             <tr>
                 <th scope="row">Apple MacBook Air 13 M3</th>
                 <td>Ноутбук</td>
                 <td class="data-table__num"><data value="49500">49 500</data></td>
                 <td><span class="device-card__status" data-in-stock="true">Є в наявності</span></td>
-                <td><a href="./admin-edit.html">Редагувати Apple MacBook Air 13 M3</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html">Редагувати</a>
+                        <a href="./details.html">Переглянути</a>
+                    </div>
+                </td>
             </tr>
             <tr>
                 <th scope="row">Sony WH-1000XM5</th>
                 <td>Навушники</td>
                 <td class="data-table__num"><data value="13999">13 999</data></td>
                 <td><span class="device-card__status" data-in-stock="true">Є в наявності</span></td>
-                <td><a href="./admin-edit.html">Редагувати Sony WH-1000XM5</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html">Редагувати</a>
+                        <a href="./details.html">Переглянути</a>
+                    </div>
+                </td>
             </tr>
             <tr>
                 <th scope="row">Garmin Venu 3</th>
                 <td>Смарт-годинник</td>
                 <td class="data-table__num"><data value="18499">18 499</data></td>
                 <td><span class="device-card__status" data-in-stock="false">Немає в наявності</span></td>
-                <td><a href="./admin-edit.html">Редагувати Garmin Venu 3</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html">Редагувати</a>
+                        <a href="./details.html">Переглянути</a>
+                    </div>
+                </td>
             </tr>
             <tr>
                 <th scope="row">Samsung Galaxy Tab S9</th>
                 <td>Планшет</td>
                 <td class="data-table__num"><data value="32999">32 999</data></td>
                 <td><span class="device-card__status" data-in-stock="true">Є в наявності</span></td>
-                <td><a href="./admin-edit.html">Редагувати Samsung Galaxy Tab S9</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html">Редагувати</a>
+                        <a href="./details.html">Переглянути</a>
+                    </div>
+                </td>
             </tr>
             <tr>
                 <th scope="row">JBL Charge 5</th>
                 <td>Акустика</td>
                 <td class="data-table__num"><data value="6499">6 499</data></td>
                 <td><span class="device-card__status" data-in-stock="true">Є в наявності</span></td>
-                <td><a href="./admin-edit.html">Редагувати JBL Charge 5</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html">Редагувати</a>
+                        <a href="./details.html">Переглянути</a>
+                    </div>
+                </td>
             </tr>
             </tbody>
         </table>
@@ -208,10 +242,10 @@
                 </p>
             </fieldset>
 
-            <p>
+            <div class="form__actions">
                 <button class="btn btn--primary" type="submit">Додати</button>
                 <button class="btn btn--secondary" type="reset">Очистити</button>
-            </p>
+            </div>
         </form>
     </section>
 </main>

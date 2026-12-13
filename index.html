@@ -18,6 +18,10 @@
                 <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
             </ul>
         </nav>
+        <form class="site-header__search" action="#catalog" method="get" role="search">
+            <input class="site-header__search-input" type="search" name="q" aria-label="Швидкий пошук по каталогу" placeholder="Пошук пристрою..." />
+            <button class="site-header__search-btn" type="submit">Знайти</button>
+        </form>
     </div>
 </header>
 
@@ -26,33 +30,61 @@
 
     <section id="filters" aria-labelledby="filters-heading">
         <h2 id="filters-heading">Фільтрація та пошук пристроїв</h2>
-        <form class="form" action="#catalog" method="get">
-            <p class="form__group">
-                <label class="form__label" for="search-input">Назва пристрою:</label>
-                <input class="form__control" type="search" id="search-input" name="q" placeholder="Наприклад, MacBook або Sony..." />
-            </p>
-            <p class="form__group">
-                <label class="form__label" for="category-select">Категорія гаджета:</label>
-                <select class="form__control" id="category-select" name="category">
-                    <option value="all">Усі категорії</option>
-                    <option value="smartphone">Телефон</option>
-                    <option value="laptop">Ноутбук</option>
-                    <option value="headphones">Навушники</option>
-                    <option value="smartwatch">Смарт-годинник</option>
-                    <option value="tablet">Планшет</option>
-                    <option value="audio">Акустика</option>
-                </select>
-            </p>
-            <p class="form__group">
-                <label class="form__label" for="sort-select">Сортування за ціною:</label>
-                <select class="form__control" id="sort-select" name="sort">
-                    <option value="default">За замовчуванням</option>
-                    <option value="price-asc">Від дешевших до дорожчих</option>
-                    <option value="price-desc">Від дорожчих до дешевших</option>
-                </select>
-            </p>
-            <button class="btn btn--primary" type="submit">Застосувати фільтри</button>
-            <button class="btn btn--secondary" type="reset">Скинути</button>
+        <form class="filter-bar" action="#catalog" method="get">
+            <fieldset class="chips-group">
+                <legend class="chips-group__legend">Категорія гаджета</legend>
+                <div class="chips">
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="category" value="all" checked />
+                        <span>Усі</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="category" value="smartphone" />
+                        <span>Телефон</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="category" value="laptop" />
+                        <span>Ноутбук</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="category" value="headphones" />
+                        <span>Навушники</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="category" value="smartwatch" />
+                        <span>Смарт-годинник</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="category" value="tablet" />
+                        <span>Планшет</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="category" value="audio" />
+                        <span>Акустика</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="filter-bar__row">
+                <p class="form__group filter-bar__field">
+                    <label class="form__label" for="search-input">Назва пристрою:</label>
+                    <input class="form__control" type="search" id="search-input" name="q" placeholder="Наприклад, MacBook або Sony..." />
+                </p>
+
+                <p class="form__group filter-bar__field">
+                    <label class="form__label" for="sort-select">Сортування за ціною:</label>
+                    <select class="form__control" id="sort-select" name="sort">
+                        <option value="default">За замовчуванням</option>
+                        <option value="price-asc">Від дешевших до дорожчих</option>
+                        <option value="price-desc">Від дорожчих до дешевших</option>
+                    </select>
+                </p>
+
+                <div class="filter-bar__actions">
+                    <button class="btn btn--primary" type="submit">Застосувати</button>
+                    <button class="btn btn--secondary" type="reset">Скинути</button>
+                </div>
+            </div>
         </form>
     </section>
 
@@ -61,6 +93,10 @@
         <ul class="catalog-list">
             <li class="catalog-list__item">
                 <article id="device-1" class="device-card">
+                    <div class="device-card__meta">
+                        <span class="device-card__badge">Телефон</span>
+                        <span class="device-card__status" data-in-stock="true">Є в наявності</span>
+                    </div>
                     <h3 class="device-card__title"><a href="./details.html">Apple iPhone 16 Pro</a></h3>
                     <img
                             class="device-card__image"
@@ -73,17 +109,21 @@
                             title="Apple iPhone 16 Pro"
                             fetchpriority="high"
                     />
-                    <p><strong>Категорія:</strong> <span class="device-card__badge">Телефон</span></p>
-                    <p><strong>Наявність:</strong> <span class="device-card__status" data-in-stock="true">Є в наявності</span></p>
-                    <p><strong>Ціна:</strong> <data class="device-card__price" value="54999">54 999 грн</data></p>
-                    <p><strong>Рік випуску:</strong> <time datetime="2024">2024</time></p>
-                    <p><strong>Ключові характеристики:</strong> Екран 6.3" OLED 120 Гц, чип A18 Pro, 256 ГБ пам'яті, камера 48 Мп.</p>
-                    <p>Флагманський смартфон із титановою рамкою, підтримкою запису відео 4K 120 к/с та автономністю до 27 годин.</p>
+                    <p class="device-card__specs"><strong>Характеристики:</strong> 6.3" OLED 120 Гц, A18 Pro, 256 ГБ, камера 48 Мп (<time datetime="2024">2024</time>).</p>
+                    <p class="device-card__summary">Флагманський смартфон із титановою рамкою, записом відео 4K 120 к/с та автономністю до 27 годин.</p>
+                    <div class="device-card__footer">
+                        <data class="device-card__price" value="54999">54 999 грн</data>
+                        <a class="device-card__details-link" href="./details.html">Детальніше &rarr;</a>
+                    </div>
                 </article>
             </li>
 
             <li class="catalog-list__item">
                 <article id="device-2" class="device-card">
+                    <div class="device-card__meta">
+                        <span class="device-card__badge">Ноутбук</span>
+                        <span class="device-card__status" data-in-stock="true">Є в наявності</span>
+                    </div>
                     <h3 class="device-card__title"><a href="./details.html">Apple MacBook Air 13 M3</a></h3>
                     <img
                             class="device-card__image"
@@ -96,17 +136,21 @@
                             title="Apple MacBook Air 13 M3"
                             loading="lazy"
                     />
-                    <p><strong>Категорія:</strong> <span class="device-card__badge">Ноутбук</span></p>
-                    <p><strong>Наявність:</strong> <span class="device-card__status" data-in-stock="true">Є в наявності</span></p>
-                    <p><strong>Ціна:</strong> <data class="device-card__price" value="49500">49 500 грн</data></p>
-                    <p><strong>Рік випуску:</strong> <time datetime="2024">2024</time></p>
-                    <p><strong>Ключові характеристики:</strong> Дисплей 13.6" Liquid Retina, 16 ГБ ОЗП, SSD 512 ГБ, вага 1.24 кг.</p>
-                    <p>Тонкий та безшумний ультрабук без активного охолодження, ідеальний для програмування та роботи в дорозі.</p>
+                    <p class="device-card__specs"><strong>Характеристики:</strong> 13.6" Liquid Retina, 16 ГБ ОЗП, SSD 512 ГБ, 1.24 кг (<time datetime="2024">2024</time>).</p>
+                    <p class="device-card__summary">Тонкий безшумний ультрабук без активного охолодження для програмування та роботи в дорозі.</p>
+                    <div class="device-card__footer">
+                        <data class="device-card__price" value="49500">49 500 грн</data>
+                        <a class="device-card__details-link" href="./details.html">Детальніше &rarr;</a>
+                    </div>
                 </article>
             </li>
 
             <li class="catalog-list__item">
                 <article id="device-3" class="device-card">
+                    <div class="device-card__meta">
+                        <span class="device-card__badge">Навушники</span>
+                        <span class="device-card__status" data-in-stock="true">Є в наявності</span>
+                    </div>
                     <h3 class="device-card__title"><a href="./details.html">Sony WH-1000XM5</a></h3>
                     <img
                             class="device-card__image"
@@ -119,17 +163,21 @@
                             title="Sony WH-1000XM5"
                             loading="lazy"
                     />
-                    <p><strong>Категорія:</strong> <span class="device-card__badge">Навушники</span></p>
-                    <p><strong>Наявність:</strong> <span class="device-card__status" data-in-stock="true">Є в наявності</span></p>
-                    <p><strong>Ціна:</strong> <data class="device-card__price" value="13999">13 999 грн</data></p>
-                    <p><strong>Рік випуску:</strong> <time datetime="2022">2022</time></p>
-                    <p><strong>Ключові характеристики:</strong> Bluetooth 5.2, кодек LDAC, активне шумозаглушення, до 30 годин роботи.</p>
-                    <p>Повнорозмірні навушники з інтелектуальним шумозаглушенням на базі двох процесорів та підтримкою швидкої зарядки.</p>
+                    <p class="device-card__specs"><strong>Характеристики:</strong> Bluetooth 5.2, LDAC, ANC, до 30 год роботи (<time datetime="2022">2022</time>).</p>
+                    <p class="device-card__summary">Повнорозмірні навушники з інтелектуальним шумозаглушенням на базі двох процесорів.</p>
+                    <div class="device-card__footer">
+                        <data class="device-card__price" value="13999">13 999 грн</data>
+                        <a class="device-card__details-link" href="./details.html">Детальніше &rarr;</a>
+                    </div>
                 </article>
             </li>
 
             <li class="catalog-list__item">
                 <article id="device-4" class="device-card">
+                    <div class="device-card__meta">
+                        <span class="device-card__badge">Смарт-годинник</span>
+                        <span class="device-card__status" data-in-stock="false">Немає в наявності</span>
+                    </div>
                     <h3 class="device-card__title"><a href="./details.html">Garmin Venu 3</a></h3>
                     <img
                             class="device-card__image"
@@ -142,17 +190,21 @@
                             title="Garmin Venu 3"
                             loading="lazy"
                     />
-                    <p><strong>Категорія:</strong> <span class="device-card__badge">Смарт-годинник</span></p>
-                    <p><strong>Наявність:</strong> <span class="device-card__status" data-in-stock="false">Немає в наявності</span></p>
-                    <p><strong>Ціна:</strong> <data class="device-card__price" value="18499">18 499 грн</data></p>
-                    <p><strong>Рік випуску:</strong> <time datetime="2023">2023</time></p>
-                    <p><strong>Ключові характеристики:</strong> Екран 1.4" AMOLED, GPS, пульсоксиметр, водозахист 5 ATM, до 14 днів батареї.</p>
-                    <p>Спортивний смарт-годинник із детальним моніторингом сну, рівня енергії організму та вбудованим динаміком для дзвінків.</p>
+                    <p class="device-card__specs"><strong>Характеристики:</strong> 1.4" AMOLED, GPS, 5 ATM, до 14 днів батареї (<time datetime="2023">2023</time>).</p>
+                    <p class="device-card__summary">Спортивний смарт-годинник із детальним моніторингом сну, рівня енергії та динаміком для дзвінків.</p>
+                    <div class="device-card__footer">
+                        <data class="device-card__price" value="18499">18 499 грн</data>
+                        <a class="device-card__details-link" href="./details.html">Детальніше &rarr;</a>
+                    </div>
                 </article>
             </li>
 
             <li class="catalog-list__item">
                 <article id="device-5" class="device-card">
+                    <div class="device-card__meta">
+                        <span class="device-card__badge">Планшет</span>
+                        <span class="device-card__status" data-in-stock="true">Є в наявності</span>
+                    </div>
                     <h3 class="device-card__title"><a href="./details.html">Samsung Galaxy Tab S9</a></h3>
                     <img
                             class="device-card__image"
@@ -165,17 +217,21 @@
                             title="Samsung Galaxy Tab S9"
                             loading="lazy"
                     />
-                    <p><strong>Категорія:</strong> <span class="device-card__badge">Планшет</span></p>
-                    <p><strong>Наявність:</strong> <span class="device-card__status" data-in-stock="true">Є в наявності</span></p>
-                    <p><strong>Ціна:</strong> <data class="device-card__price" value="32999">32 999 грн</data></p>
-                    <p><strong>Рік випуску:</strong> <time datetime="2023">2023</time></p>
-                    <p><strong>Ключові характеристики:</strong> Екран 11" Dynamic AMOLED 2X, Snapdragon 8 Gen 2, захист IP68, стилус S Pen.</p>
-                    <p>Захищений від води та пилу планшет із яскравим дисплеєм 120 Гц та електронним пером у комплекті для нотаток і графіки.</p>
+                    <p class="device-card__specs"><strong>Характеристики:</strong> 11" Dynamic AMOLED 2X, Snapdragon 8 Gen 2, IP68, S Pen (<time datetime="2023">2023</time>).</p>
+                    <p class="device-card__summary">Захищений від води й пилу планшет із дисплеєм 120 Гц та електронним пером у комплекті.</p>
+                    <div class="device-card__footer">
+                        <data class="device-card__price" value="32999">32 999 грн</data>
+                        <a class="device-card__details-link" href="./details.html">Детальніше &rarr;</a>
+                    </div>
                 </article>
             </li>
 
             <li class="catalog-list__item">
                 <article id="device-6" class="device-card">
+                    <div class="device-card__meta">
+                        <span class="device-card__badge">Акустика</span>
+                        <span class="device-card__status" data-in-stock="true">Є в наявності</span>
+                    </div>
                     <h3 class="device-card__title"><a href="./details.html">JBL Charge 5</a></h3>
                     <img
                             class="device-card__image"
@@ -188,12 +244,12 @@
                             title="JBL Charge 5"
                             loading="lazy"
                     />
-                    <p><strong>Категорія:</strong> <span class="device-card__badge">Акустика</span></p>
-                    <p><strong>Наявність:</strong> <span class="device-card__status" data-in-stock="true">Є в наявності</span></p>
-                    <p><strong>Ціна:</strong> <data class="device-card__price" value="6499">6 499 грн</data></p>
-                    <p><strong>Рік випуску:</strong> <time datetime="2021">2021</time></p>
-                    <p><strong>Ключові характеристики:</strong> Потужність 40 Вт, Bluetooth 5.1, захист IP67, функція Powerbank, до 20 годин роботи.</p>
-                    <p>Портативна акустична система з насиченими басами, захистом від води та можливістю заряджати смартфон через USB.</p>
+                    <p class="device-card__specs"><strong>Характеристики:</strong> 40 Вт, Bluetooth 5.1, IP67, Powerbank, до 20 год (<time datetime="2021">2021</time>).</p>
+                    <p class="device-card__summary">Портативна акустична система із захистом від води та функцією заряджання смартфона через USB.</p>
+                    <div class="device-card__footer">
+                        <data class="device-card__price" value="6499">6 499 грн</data>
+                        <a class="device-card__details-link" href="./details.html">Детальніше &rarr;</a>
+                    </div>
                 </article>
             </li>
         </ul>

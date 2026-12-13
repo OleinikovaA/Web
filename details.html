@@ -18,6 +18,10 @@
                 <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
             </ul>
         </nav>
+        <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
+            <input class="site-header__search-input" type="search" name="q" aria-label="Швидкий пошук по каталогу" placeholder="Пошук пристрою..." />
+            <button class="site-header__search-btn" type="submit">Знайти</button>
+        </form>
     </div>
 </header>
 
@@ -35,30 +39,76 @@
     <article>
         <h1>Apple iPhone 16 Pro</h1>
 
-        <nav aria-label="На цій сторінці">
-            <p><strong>На цій сторінці:</strong></p>
-            <ul>
-                <li><a href="#overview">Опис пристрою</a></li>
-                <li><a href="#specs">Основні характеристики</a></li>
-                <li><a href="#modifications">Порівняння модифікацій</a></li>
-                <li><a href="#feedback">Відгук та консультація</a></li>
+        <nav class="page-toc" aria-label="На цій сторінці">
+            <p class="page-toc__title"><strong>На цій сторінці:</strong></p>
+            <ul class="page-toc__list">
+                <li class="page-toc__item"><a href="#overview">Опис пристрою</a></li>
+                <li class="page-toc__item"><a href="#specs">Основні характеристики</a></li>
+                <li class="page-toc__item"><a href="#modifications">Порівняння модифікацій</a></li>
+                <li class="page-toc__item"><a href="#feedback">Відгук та консультація</a></li>
             </ul>
         </nav>
 
-        <figure class="device-figure">
-            <img
-                    class="device-card__image"
-                    src="./assets/img/phone.jpg"
-                    srcset="./assets/img/phone.jpg 400w, ./assets/img/phone.jpg 800w"
-                    sizes="(max-width: 600px) 100vw, 600px"
-                    width="600"
-                    height="450"
-                    alt="Смартфон Apple iPhone 16 Pro — вигляд спереду та ззаду"
-                    title="Apple iPhone 16 Pro"
-                    fetchpriority="high"
-            />
-            <figcaption class="device-figure__caption">Apple iPhone 16 Pro з оновленим блоком камер на 48 Мп та титановою рамкою</figcaption>
-        </figure>
+        <div class="details-hero">
+            <div class="details-hero__media">
+                <figure class="device-figure">
+                    <img
+                            class="device-card__image"
+                            src="./assets/img/phone.jpg"
+                            srcset="./assets/img/phone.jpg 400w, ./assets/img/phone.jpg 800w"
+                            sizes="(max-width: 600px) 100vw, 600px"
+                            width="600"
+                            height="450"
+                            alt="Смартфон Apple iPhone 16 Pro — вигляд спереду та ззаду"
+                            title="Apple iPhone 16 Pro"
+                            fetchpriority="high"
+                    />
+                    <figcaption class="device-figure__caption">Apple iPhone 16 Pro з оновленим блоком камер на 48 Мп та титановою рамкою</figcaption>
+                </figure>
+            </div>
+
+            <section id="specs" class="details-hero__specs" aria-labelledby="specs-heading">
+                <h2 id="specs-heading">Основні характеристики</h2>
+                <dl class="specs-list">
+                    <div class="specs-list__row">
+                        <dt class="specs-list__term">Виробник</dt>
+                        <dd class="specs-list__desc">Apple Inc.</dd>
+                    </div>
+                    <div class="specs-list__row">
+                        <dt class="specs-list__term">Категорія</dt>
+                        <dd class="specs-list__desc">Телефон</dd>
+                    </div>
+                    <div class="specs-list__row">
+                        <dt class="specs-list__term">Статус наявності</dt>
+                        <dd class="specs-list__desc"><span class="device-card__status" data-in-stock="true">Є в наявності</span></dd>
+                    </div>
+                    <div class="specs-list__row">
+                        <dt class="specs-list__term">Дисплей</dt>
+                        <dd class="specs-list__desc">6.3" Super Retina XDR OLED, 2622 &times; 1206 пікселів, ProMotion 120 Гц</dd>
+                    </div>
+                    <div class="specs-list__row">
+                        <dt class="specs-list__term">Процесор</dt>
+                        <dd class="specs-list__desc">Apple A18 Pro (6 ядер CPU, 6 ядер GPU, 16-ядерний Neural Engine)</dd>
+                    </div>
+                    <div class="specs-list__row">
+                        <dt class="specs-list__term">Основна камера</dt>
+                        <dd class="specs-list__desc">48 Мп Fusion + 48 Мп надширококутна + 12 Мп телефото (5x оптичний зум)</dd>
+                    </div>
+                    <div class="specs-list__row">
+                        <dt class="specs-list__term">Операційна система</dt>
+                        <dd class="specs-list__desc">iOS 18</dd>
+                    </div>
+                    <div class="specs-list__row">
+                        <dt class="specs-list__term">Роз'єм та інтерфейси</dt>
+                        <dd class="specs-list__desc">USB-C (USB 3 до 10 Гбіт/с), Wi-Fi 7, Bluetooth 5.3, NFC</dd>
+                    </div>
+                    <div class="specs-list__row">
+                        <dt class="specs-list__term">Габарити та вага</dt>
+                        <dd class="specs-list__desc">149.6 &times; 71.5 &times; 8.25 мм, 199 г</dd>
+                    </div>
+                </dl>
+            </section>
+        </div>
 
         <section id="overview" aria-labelledby="overview-heading">
             <h2 id="overview-heading">Опис пристрою</h2>
@@ -72,38 +122,6 @@
                 а також підтримка запису відео у форматі 4K зі швидкістю 120 кадрів на секунду. Корпус виконаний із авіаційного титану Grade 5 та має захист
                 від пилу і вологи за стандартом <abbr title="Ingress Protection 68">IP68</abbr>.
             </p>
-        </section>
-
-        <section id="specs" aria-labelledby="specs-heading">
-            <h2 id="specs-heading">Основні характеристики</h2>
-            <dl>
-                <dt>Виробник</dt>
-                <dd>Apple Inc.</dd>
-
-                <dt>Категорія</dt>
-                <dd>Телефон</dd>
-
-                <dt>Статус наявності</dt>
-                <dd><span class="device-card__status" data-in-stock="true">Є в наявності</span></dd>
-
-                <dt>Дисплей</dt>
-                <dd>6.3" Super Retina XDR OLED, 2622 &times; 1206 пікселів, ProMotion 120 Гц</dd>
-
-                <dt>Процесор</dt>
-                <dd>Apple A18 Pro (6 ядер CPU, 6 ядер GPU, 16-ядерний Neural Engine)</dd>
-
-                <dt>Основна камера</dt>
-                <dd>48 Мп Fusion + 48 Мп надширококутна + 12 Мп телефото (5x оптичний зум)</dd>
-
-                <dt>Операційна система</dt>
-                <dd>iOS 18</dd>
-
-                <dt>Роз'єм та інтерфейси</dt>
-                <dd>USB-C (USB 3 до 10 Гбіт/с), Wi-Fi 7, Bluetooth 5.3, NFC</dd>
-
-                <dt>Габарити та вага</dt>
-                <dd>149.6 &times; 71.5 &times; 8.25 мм, 199 г</dd>
-            </dl>
         </section>
 
         <section id="modifications" aria-labelledby="modifications-heading">
@@ -232,11 +250,13 @@
 
                 <fieldset class="form__fieldset">
                     <legend class="form__legend">Оцінка пристрою (від 1 до 5)</legend>
-                    <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="1" required /> 1</label>
-                    <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="2" /> 2</label>
-                    <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="3" /> 3</label>
-                    <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="4" /> 4</label>
-                    <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="5" /> 5</label>
+                    <div class="radio-group">
+                        <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="1" required /> 1</label>
+                        <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="2" /> 2</label>
+                        <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="3" /> 3</label>
+                        <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="4" /> 4</label>
+                        <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="5" /> 5</label>
+                    </div>
                 </fieldset>
 
                 <p class="form__group">
@@ -262,9 +282,9 @@
                     </label>
                 </p>
 
-                <p>
+                <div class="form__actions">
                     <button class="btn btn--primary" type="submit">Надіслати відгук</button>
-                </p>
+                </div>
             </form>
         </section>
     </article>
