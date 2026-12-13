@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Детальний огляд, технічні характеристики та порівняння модифікацій Apple iPhone 16 Pro." />
+    <meta name="description" content="Детальний огляд пристрою в каталозі TechCatalog: характеристики, модифікації та відгуки." />
     <link rel="icon" href="./favicon.ico" />
     <link rel="stylesheet" href="./css/main.css" />
-    <title>Apple iPhone 16 Pro — Деталі пристрою — TechCatalog</title>
+    <script type="module" src="./js/details-page.js"></script>
+    <title>Деталі пристрою — TechCatalog</title>
 </head>
 <body class="page">
 <header id="top" class="site-header">
@@ -29,21 +30,26 @@
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
         <ol class="breadcrumbs__list">
             <li class="breadcrumbs__item"><a href="./index.html">Каталог</a></li>
-            <li class="breadcrumbs__item"><a href="./index.html#catalog">Телефони</a></li>
-            <li class="breadcrumbs__item" aria-current="page">Apple iPhone 16 Pro</li>
+            <li id="breadcrumb-current" class="breadcrumbs__item" aria-current="page">Деталі пристрою</li>
         </ol>
     </nav>
 
-    <p><a href="./index.html">&larr; Назад до каталогу</a></p>
+    <p><a href="./index.html#catalog">&larr; Повернутися до каталогу</a></p>
 
-    <article class="details-layout">
-        <h1 class="details-layout__full">Apple iPhone 16 Pro</h1>
+    <noscript>
+        <p class="notice">Для перегляду характеристик пристрою увімкніть JavaScript у браузері.</p>
+    </noscript>
+
+    <div id="details-container" class="details-layout"></div>
+
+    <template id="device-details-template">
+        <h1 class="details-layout__full details-title"></h1>
 
         <nav class="page-toc details-layout__full" aria-label="На цій сторінці">
             <p class="page-toc__title"><strong>На цій сторінці:</strong></p>
             <ul class="page-toc__list">
-                <li class="page-toc__item"><a href="#overview">Опис пристрою</a></li>
                 <li class="page-toc__item"><a href="#specs">Основні характеристики</a></li>
+                <li class="page-toc__item"><a href="#overview">Опис пристрою</a></li>
                 <li class="page-toc__item"><a href="#modifications">Порівняння модифікацій</a></li>
                 <li class="page-toc__item"><a href="#feedback">Відгук та консультація</a></li>
             </ul>
@@ -51,209 +57,59 @@
 
         <div class="details-hero__media">
             <figure class="device-figure">
-                <img
-                        class="device-card__image"
-                        src="./assets/img/phone.jpg"
-                        srcset="./assets/img/phone.jpg 400w, ./assets/img/phone.jpg 800w"
-                        sizes="(max-width: 600px) 100vw, 600px"
-                        width="600"
-                        height="450"
-                        alt="Смартфон Apple iPhone 16 Pro — вигляд спереду та ззаду"
-                        title="Apple iPhone 16 Pro"
-                        fetchpriority="high"
-                />
-                <figcaption class="device-figure__caption">Apple iPhone 16 Pro з оновленим блоком камер на 48 Мп та титановою рамкою</figcaption>
+                <img class="device-card__image" src="" alt="" width="600" height="600" />
+                <figcaption class="device-figure__caption"></figcaption>
             </figure>
         </div>
 
         <section id="specs" class="details-hero__specs" aria-labelledby="specs-heading">
             <h2 id="specs-heading">Основні характеристики</h2>
-            <dl class="specs-list">
-                <div class="specs-list__row">
-                    <dt class="specs-list__term">Виробник</dt>
-                    <dd class="specs-list__desc">Apple Inc.</dd>
-                </div>
-                <div class="specs-list__row">
-                    <dt class="specs-list__term">Категорія</dt>
-                    <dd class="specs-list__desc">Телефон</dd>
-                </div>
-                <div class="specs-list__row">
-                    <dt class="specs-list__term">Статус наявності</dt>
-                    <dd class="specs-list__desc"><span class="device-card__status" data-in-stock="true">Є в наявності</span></dd>
-                </div>
-                <div class="specs-list__row">
-                    <dt class="specs-list__term">Дисплей</dt>
-                    <dd class="specs-list__desc">6.3" Super Retina XDR OLED, 2622 &times; 1206 пікселів, ProMotion 120 Гц</dd>
-                </div>
-                <div class="specs-list__row">
-                    <dt class="specs-list__term">Процесор</dt>
-                    <dd class="specs-list__desc">Apple A18 Pro (6 ядер CPU, 6 ядер GPU, 16-ядерний Neural Engine)</dd>
-                </div>
-                <div class="specs-list__row">
-                    <dt class="specs-list__term">Основна камера</dt>
-                    <dd class="specs-list__desc">48 Мп Fusion + 48 Мп надширококутна + 12 Мп телефото (5x оптичний зум)</dd>
-                </div>
-                <div class="specs-list__row">
-                    <dt class="specs-list__term">Операційна система</dt>
-                    <dd class="specs-list__desc">iOS 18</dd>
-                </div>
-                <div class="specs-list__row">
-                    <dt class="specs-list__term">Роз'єм та інтерфейси</dt>
-                    <dd class="specs-list__desc">USB-C (USB 3 до 10 Гбіт/с), Wi-Fi 7, Bluetooth 5.3, NFC</dd>
-                </div>
-                <div class="specs-list__row">
-                    <dt class="specs-list__term">Габарити та вага</dt>
-                    <dd class="specs-list__desc">149.6 &times; 71.5 &times; 8.25 мм, 199 г</dd>
-                </div>
-            </dl>
+            <dl class="specs-list"></dl>
         </section>
 
         <section id="overview" class="details-layout__full" aria-labelledby="overview-heading">
             <h2 id="overview-heading">Опис пристрою</h2>
-            <p class="prose-block">
-                <strong>Apple iPhone 16 Pro</strong> — флагманський смартфон покоління <time datetime="2024">2024</time> року, побудований на базі
-                3-нанометрового процесора <dfn>A18 Pro</dfn>. Пристрій оснащений дисплеєм <abbr title="Organic Light-Emitting Diode">OLED</abbr>
-                Super Retina XDR діагоналлю 6.3 дюйма з адаптивною частотою оновлення до 120 Гц.
-            </p>
-            <p class="prose-block">
-                Ключовим нововведенням моделі стала фізична сенсорна кнопка <mark>Camera Control</mark> для швидкого керування зумом та експозицією,
-                а також підтримка запису відео у форматі 4K зі швидкістю 120 кадрів на секунду. Корпус виконаний із авіаційного титану Grade 5 та має захист
-                від пилу і вологи за стандартом <abbr title="Ingress Protection 68">IP68</abbr>.
-            </p>
+            <p class="prose-block details-overview-text"></p>
         </section>
 
         <section id="modifications" class="details-layout__full" aria-labelledby="modifications-heading">
-            <h2 id="modifications-heading">Порівняння модифікацій за обсягом пам'яті</h2>
+            <h2 id="modifications-heading">Порівняння модифікацій</h2>
             <table>
-                <caption>Доступні конфігурації Apple iPhone 16 Pro та їхня вартість</caption>
+                <caption>Доступні конфігурації пристрою та їхня вартість</caption>
                 <thead>
                 <tr>
                     <th scope="col">Модифікація</th>
-                    <th scope="col">Обсяг накопичувача</th>
-                    <th scope="col">Оперативна пам'ять</th>
-                    <th scope="col">Кольори корпусу</th>
+                    <th scope="col">Ключова характеристика</th>
                     <th scope="col">Ціна, грн</th>
                 </tr>
                 </thead>
-                <tbody>
-                <tr>
-                    <th scope="row">iPhone 16 Pro 128 GB</th>
-                    <td>128 ГБ</td>
-                    <td>8 ГБ</td>
-                    <td>Black, White, Natural, Desert Titanium</td>
-                    <td class="data-table__num"><data value="49999">49 999</data></td>
-                </tr>
-                <tr>
-                    <th scope="row">iPhone 16 Pro 256 GB</th>
-                    <td>256 ГБ</td>
-                    <td>8 ГБ</td>
-                    <td>Black, White, Natural, Desert Titanium</td>
-                    <td class="data-table__num"><data value="54999">54 999</data></td>
-                </tr>
-                <tr>
-                    <th scope="row">iPhone 16 Pro 512 GB</th>
-                    <td>512 ГБ</td>
-                    <td>8 ГБ</td>
-                    <td>Black, Natural, Desert Titanium</td>
-                    <td class="data-table__num"><data value="64999">64 999</data></td>
-                </tr>
-                <tr>
-                    <th scope="row">iPhone 16 Pro 1 TB</th>
-                    <td>1 ТБ</td>
-                    <td>8 ГБ</td>
-                    <td>Black, Natural Titanium</td>
-                    <td class="data-table__num"><data value="74999">74 999</data></td>
-                </tr>
-                </tbody>
+                <tbody class="variants-tbody"></tbody>
             </table>
         </section>
 
         <section id="feedback" class="details-layout__full" aria-labelledby="feedback-heading">
             <h2 id="feedback-heading">Відгук та запит на консультацію</h2>
-            <p class="prose-block">Залиште свій відгук про пристрій або замовте консультацію спеціаліста щодо вибору модифікації.</p>
-
             <form id="visitor-feedback-form" class="form form--grid" action="./details.html" method="get">
                 <div class="form__field">
                     <p class="form__group">
                         <label class="form__label" for="visitor-name">Ваше ім'я:</label>
-                        <input
-                                class="form__control"
-                                type="text"
-                                id="visitor-name"
-                                name="visitorName"
-                                autocomplete="name"
-                                required
-                                minlength="2"
-                                maxlength="50"
-                        />
+                        <input class="form__control" type="text" id="visitor-name" name="visitorName" autocomplete="name" required minlength="2" maxlength="50" />
                     </p>
                 </div>
 
                 <div class="form__field">
                     <p class="form__group">
                         <label class="form__label" for="visitor-email">Електронна пошта:</label>
-                        <input
-                                class="form__control"
-                                type="email"
-                                id="visitor-email"
-                                name="visitorEmail"
-                                autocomplete="email"
-                                required
-                        />
+                        <input class="form__control" type="email" id="visitor-email" name="visitorEmail" autocomplete="email" required />
                     </p>
-                </div>
-
-                <div class="form__field">
-                    <p class="form__group">
-                        <label class="form__label" for="visitor-phone">Контактний телефон:</label>
-                        <input
-                                class="form__control"
-                                type="tel"
-                                id="visitor-phone"
-                                name="visitorPhone"
-                                autocomplete="tel"
-                                pattern="\+380[0-9]{9}"
-                                aria-describedby="phone-hint"
-                        />
-                    </p>
-                    <p id="phone-hint" class="form__hint">Необов'язково. Для замовлення дзвінка вкажіть номер у форматі +380XXXXXXXXX (наприклад, +380671234567).</p>
-                </div>
-
-                <div class="form__field">
-                    <p class="form__group">
-                        <label class="form__label" for="call-time">Зручний час для дзвінка:</label>
-                        <input
-                                class="form__control"
-                                type="time"
-                                id="call-time"
-                                name="preferredCallTime"
-                                min="09:00"
-                                max="20:00"
-                                aria-describedby="call-time-hint"
-                        />
-                    </p>
-                    <p id="call-time-hint" class="form__hint">Необов'язково. Консультації проводяться щодня з 09:00 до 20:00.</p>
                 </div>
 
                 <div class="form__field form__field--full">
                     <p class="form__group">
                         <label class="form__label" for="interested-mod">Модифікація, що цікавить:</label>
-                        <input
-                                class="form__control"
-                                type="text"
-                                id="interested-mod"
-                                name="modification"
-                                list="modifications-list"
-                                aria-describedby="mod-list-hint"
-                        />
-                        <datalist id="modifications-list">
-                            <option value="iPhone 16 Pro 128 GB"></option>
-                            <option value="iPhone 16 Pro 256 GB"></option>
-                            <option value="iPhone 16 Pro 512 GB"></option>
-                            <option value="iPhone 16 Pro 1 TB"></option>
-                        </datalist>
+                        <input class="form__control" type="text" id="interested-mod" name="modification" list="modifications-list" />
+                        <datalist id="modifications-list"></datalist>
                     </p>
-                    <p id="mod-list-hint" class="form__hint">Оберіть варіант зі списку підказок або введіть іншу бажану конфігурацію.</p>
                 </div>
 
                 <fieldset class="form__fieldset form__field--full">
@@ -270,27 +126,7 @@
                 <div class="form__field form__field--full">
                     <p class="form__group">
                         <label class="form__label" for="visitor-comment">Коментар або запитання:</label>
-                        <textarea
-                                class="form__control"
-                                id="visitor-comment"
-                                name="comment"
-                                rows="4"
-                                cols="45"
-                                required
-                                minlength="10"
-                                maxlength="500"
-                                aria-describedby="comment-hint"
-                        ></textarea>
-                    </p>
-                    <p id="comment-hint" class="form__hint">Напишіть враження від користування або запитання консультанту (від 10 до 500 символів).</p>
-                </div>
-
-                <div class="form__field form__field--full">
-                    <p class="form__group">
-                        <label class="form__label--inline" for="publish-consent">
-                            <input class="form__check" type="checkbox" id="publish-consent" name="consent" value="accepted" required />
-                            Погоджуюся з правилами публікації відгуків та обробкою контактних даних
-                        </label>
+                        <textarea class="form__control" id="visitor-comment" name="comment" rows="4" cols="45" required minlength="10" maxlength="500"></textarea>
                     </p>
                 </div>
 
@@ -299,7 +135,7 @@
                 </div>
             </form>
         </section>
-    </article>
+    </template>
 </main>
 
 <footer class="site-footer">
