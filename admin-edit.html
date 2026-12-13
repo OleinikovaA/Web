@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="./css/main.css" />
     <title>Редагування: Apple iPhone 16 Pro — TechCatalog</title>
 </head>
-<body>
+<body class="page">
 <header id="top" class="site-header">
     <div class="site-header__inner">
         <p class="site-header__brand"><strong>⚡ TechCatalog</strong> — Каталог гаджетів та техніки</p>
@@ -25,7 +25,7 @@
     </div>
 </header>
 
-<main>
+<main class="page__main">
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
         <ol class="breadcrumbs__list">
             <li class="breadcrumbs__item"><a href="./admin.html">Адміністрування</a></li>
@@ -43,122 +43,138 @@
         <fieldset class="form__fieldset">
             <legend class="form__legend">Основні дані пристрою</legend>
 
-            <p class="form__group">
-                <label class="form__label" for="edit-title">Назва пристрою:</label>
-                <input
-                        class="form__control"
-                        type="text"
-                        id="edit-title"
-                        name="title"
-                        value="Apple iPhone 16 Pro"
-                        required
-                        minlength="3"
-                        maxlength="80"
-                        aria-describedby="edit-title-hint"
-                />
-            </p>
-            <p id="edit-title-hint" class="form__hint">Введіть повну назву моделі від 3 до 80 символів.</p>
+            <div class="form__field">
+                <p class="form__group">
+                    <label class="form__label" for="edit-title">Назва пристрою:</label>
+                    <input
+                            class="form__control"
+                            type="text"
+                            id="edit-title"
+                            name="title"
+                            value="Apple iPhone 16 Pro"
+                            required
+                            minlength="3"
+                            maxlength="80"
+                            aria-describedby="edit-title-hint"
+                    />
+                </p>
+                <p id="edit-title-hint" class="form__hint">Введіть повну назву моделі від 3 до 80 символів.</p>
+            </div>
 
-            <p class="form__group">
-                <label class="form__label" for="edit-model-code">Код моделі (артикул):</label>
-                <input
-                        class="form__control"
-                        type="text"
-                        id="edit-model-code"
-                        name="modelCode"
-                        value="AP-1601"
-                        required
-                        pattern="[A-Z]{2}-[0-9]{4}"
-                        aria-describedby="edit-code-hint"
-                />
-            </p>
-            <p id="edit-code-hint" class="form__hint">Формат: дві великі латинські літери, дефіс і чотири цифри (наприклад, AP-1601).</p>
+            <div class="form__field">
+                <p class="form__group">
+                    <label class="form__label" for="edit-model-code">Код моделі (артикул):</label>
+                    <input
+                            class="form__control"
+                            type="text"
+                            id="edit-model-code"
+                            name="modelCode"
+                            value="AP-1601"
+                            required
+                            pattern="[A-Z]{2}-[0-9]{4}"
+                            aria-describedby="edit-code-hint"
+                    />
+                </p>
+                <p id="edit-code-hint" class="form__hint">Формат: дві великі латинські літери, дефіс і чотири цифри (наприклад, AP-1601).</p>
+            </div>
 
-            <p class="form__group">
-                <label class="form__label" for="edit-category">Категорія:</label>
-                <select class="form__control" id="edit-category" name="category" required>
-                    <option value="">— Оберіть категорію —</option>
-                    <option value="smartphone" selected>Телефон</option>
-                    <option value="laptop">Ноутбук</option>
-                    <option value="headphones">Навушники</option>
-                    <option value="smartwatch">Смарт-годинник</option>
-                    <option value="tablet">Планшет</option>
-                    <option value="audio">Акустика</option>
-                </select>
-            </p>
+            <div class="form__field">
+                <p class="form__group">
+                    <label class="form__label" for="edit-category">Категорія:</label>
+                    <select class="form__control" id="edit-category" name="category" required>
+                        <option value="">— Оберіть категорію —</option>
+                        <option value="smartphone" selected>Телефон</option>
+                        <option value="laptop">Ноутбук</option>
+                        <option value="headphones">Навушники</option>
+                        <option value="smartwatch">Смарт-годинник</option>
+                        <option value="tablet">Планшет</option>
+                        <option value="audio">Акустика</option>
+                    </select>
+                </p>
+            </div>
 
-            <p class="form__group">
-                <label class="form__label" for="edit-price">Ціна, грн:</label>
-                <input
-                        class="form__control"
-                        type="number"
-                        id="edit-price"
-                        name="price"
-                        value="54999.00"
-                        required
-                        min="1"
-                        max="500000"
-                        step="0.01"
-                        aria-describedby="edit-price-hint"
-                />
-            </p>
-            <p id="edit-price-hint" class="form__hint">Числове значення від 1 до 500 000 грн із точністю до двох знаків після коми.</p>
+            <div class="form__field">
+                <p class="form__group">
+                    <label class="form__label" for="edit-price">Ціна, грн:</label>
+                    <input
+                            class="form__control"
+                            type="number"
+                            id="edit-price"
+                            name="price"
+                            value="54999.00"
+                            required
+                            min="1"
+                            max="500000"
+                            step="0.01"
+                            aria-describedby="edit-price-hint"
+                    />
+                </p>
+                <p id="edit-price-hint" class="form__hint">Числове значення від 1 до 500 000 грн із точністю до двох знаків після коми.</p>
+            </div>
 
-            <p class="form__group">
-                <label class="form__label" for="edit-release-date">Дата випуску / додавання:</label>
-                <input
-                        class="form__control"
-                        type="date"
-                        id="edit-release-date"
-                        name="releaseDate"
-                        value="2024-09-20"
-                        required
-                        min="2020-01-01"
-                        max="2027-12-31"
-                        aria-describedby="edit-date-hint"
-                />
-            </p>
-            <p id="edit-date-hint" class="form__hint">Допустимий діапазон дат: від 01.01.2020 до 31.12.2027.</p>
+            <div class="form__field">
+                <p class="form__group">
+                    <label class="form__label" for="edit-release-date">Дата випуску / додавання:</label>
+                    <input
+                            class="form__control"
+                            type="date"
+                            id="edit-release-date"
+                            name="releaseDate"
+                            value="2024-09-20"
+                            required
+                            min="2020-01-01"
+                            max="2027-12-31"
+                            aria-describedby="edit-date-hint"
+                    />
+                </p>
+                <p id="edit-date-hint" class="form__hint">Допустимий діапазон дат: від 01.01.2020 до 31.12.2027.</p>
+            </div>
         </fieldset>
 
         <fieldset class="form__fieldset">
             <legend class="form__legend">Зображення, опис та наявність</legend>
 
-            <p class="form__group">
-                <label class="form__label" for="edit-image">Оновити фотографію пристрою:</label>
-                <input
-                        class="form__control"
-                        type="file"
-                        id="edit-image"
-                        name="imageFile"
-                        accept="image/jpeg,image/webp,image/avif"
-                        aria-describedby="edit-image-hint"
-                />
-            </p>
-            <p id="edit-image-hint" class="form__hint">Поточне фото: phone.jpg. Залиште поле порожнім, якщо змінювати не потрібно.</p>
+            <div class="form__field form__field--full">
+                <p class="form__group">
+                    <label class="form__label" for="edit-image">Оновити фотографію пристрою:</label>
+                    <input
+                            class="form__control"
+                            type="file"
+                            id="edit-image"
+                            name="imageFile"
+                            accept="image/jpeg,image/webp,image/avif"
+                            aria-describedby="edit-image-hint"
+                    />
+                </p>
+                <p id="edit-image-hint" class="form__hint">Поточне фото: phone.jpg. Залиште поле порожнім, якщо змінювати не потрібно.</p>
+            </div>
 
-            <p class="form__group">
-                <label class="form__label" for="edit-description">Ключові характеристики та опис:</label>
-                <textarea
-                        class="form__control"
-                        id="edit-description"
-                        name="description"
-                        rows="4"
-                        cols="45"
-                        required
-                        minlength="15"
-                        maxlength="500"
-                        aria-describedby="edit-desc-hint"
-                >Екран 6.3" OLED 120 Гц, чип A18 Pro, 256 ГБ пам'яті, камера 48 Мп. Флагманський смартфон із титановою рамкою та записом відео 4K 120 к/с.</textarea>
-            </p>
-            <p id="edit-desc-hint" class="form__hint">Опишіть параметри екрана, процесора, пам'яті та автономності (від 15 до 500 символів).</p>
+            <div class="form__field form__field--full">
+                <p class="form__group">
+                    <label class="form__label" for="edit-description">Ключові характеристики та опис:</label>
+                    <textarea
+                            class="form__control"
+                            id="edit-description"
+                            name="description"
+                            rows="4"
+                            cols="45"
+                            required
+                            minlength="15"
+                            maxlength="500"
+                            aria-describedby="edit-desc-hint"
+                    >Екран 6.3" OLED 120 Гц, чип A18 Pro, 256 ГБ пам'яті, камера 48 Мп. Флагманський смартфон із титановою рамкою та записом відео 4K 120 к/с.</textarea>
+                </p>
+                <p id="edit-desc-hint" class="form__hint">Опишіть параметри екрана, процесора, пам'яті та автономності (від 15 до 500 символів).</p>
+            </div>
 
-            <p class="form__group">
-                <label class="form__label--inline" for="edit-in-stock">
-                    <input class="form__check" type="checkbox" id="edit-in-stock" name="inStock" value="true" checked />
-                    Є в наявності в каталозі
-                </label>
-            </p>
+            <div class="form__field form__field--full">
+                <p class="form__group">
+                    <label class="form__label--inline" for="edit-in-stock">
+                        <input class="form__check" type="checkbox" id="edit-in-stock" name="inStock" value="true" checked />
+                        Є в наявності в каталозі
+                    </label>
+                </p>
+            </div>
         </fieldset>
 
         <div class="form__actions">
