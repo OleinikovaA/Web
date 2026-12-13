@@ -1013,3 +1013,53 @@
     font-size: 0.9em;
   }
 }
+
+@layer utilities {
+  [hidden] {
+    display: none;
+  }
+
+  .u-code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+}
+
+/* Лічильник вибраних позицій у шапці та кнопки станів у картках (ЛР8) */
+  .site-header__favorites {
+    margin-block-end: 0;
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-s);
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .device-card__desc-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+
+  .device-card__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .btn--small {
+    padding-block: 0.3rem;
+    padding-inline: 0.65rem;
+    font-size: 0.875rem;
+  }
+
+  .btn[aria-pressed="true"],
+  .btn[aria-expanded="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    border-color: var(--color-accent);
+  }
