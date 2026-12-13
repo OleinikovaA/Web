@@ -233,22 +233,10 @@
   dt {
     font-weight: 700;
     color: var(--color-text);
-    margin-block-start: var(--space-s);
-  }
-
-  dt:first-child {
-    margin-block-start: 0;
   }
 
   dd {
     color: var(--color-text-muted);
-    padding-block-end: var(--space-s);
-    border-block-end: 1px solid var(--color-border-subtle);
-  }
-
-  dd:last-child {
-    border-block-end: none;
-    padding-block-end: 0;
   }
 
   /* Блоки частих запитань (<details> / <summary>) */
@@ -288,10 +276,10 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. Компоненти інтерфейсу за БЕМ (Components)
+   3. Компоненти інтерфейсу за БЕМ (Components) — ЛР5 + Flexbox (ЛР6)
    -------------------------------------------------------------------------- */
 @layer components {
-  /* Шапка сайту */
+  /* 1. Шапка сайту, основна навігація та пошук (Flexbox) */
   .site-header {
     background-color: var(--color-surface);
     border-block-end: 1px solid var(--color-border-subtle);
@@ -302,22 +290,28 @@
   .site-header__inner {
     max-inline-size: 62rem;
     margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
   }
 
   .site-header__brand {
     font-size: 1.15rem;
-    margin-block-end: var(--space-s);
+    margin-block-end: 0;
   }
 
   .site-nav__list {
     list-style: none;
     padding-inline-start: 0;
     margin-block-end: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
   }
 
   .site-nav__item {
-    display: inline-block;
-    margin-inline-end: var(--space-m);
     margin-block-start: 0;
   }
 
@@ -334,14 +328,50 @@
     background-color: var(--color-surface-subtle);
   }
 
-  /* Виділення поточної сторінки через атрибут */
   .site-nav__link[aria-current="page"] {
     background-color: var(--color-accent);
     color: var(--color-accent-contrast);
     font-weight: 700;
   }
 
-  /* Підвал сайту */
+  /* Поле пошуку в шапці, притиснуте праворуч через margin-inline-start: auto */
+  .site-header__search {
+    margin-inline-start: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    min-inline-size: 0;
+  }
+
+  .site-header__search-input {
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-s);
+    background-color: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-s);
+    min-inline-size: 0;
+    flex: 1 1 11rem;
+  }
+
+  .site-header__search-btn {
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-m);
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    border: 1.5px solid var(--color-accent);
+    border-radius: var(--radius-s);
+    font-weight: 600;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .site-header__search-btn:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  /* 2. Підвал сайту (Flexbox) */
   .site-footer {
     background-color: var(--color-surface);
     border-block-start: 1px solid var(--color-border-subtle);
@@ -354,13 +384,18 @@
   .site-footer__inner {
     max-inline-size: 62rem;
     margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
   }
 
-  .site-footer p:last-child {
+  .site-footer p {
     margin-block-end: 0;
   }
 
-  /* Хлібні крихти (роздільники через ::before) */
+  /* 3. Хлібні крихти (Flexbox + роздільник без відриву від пункту) */
   .breadcrumbs {
     margin-block-end: var(--space-m);
     font-size: 0.925rem;
@@ -371,17 +406,52 @@
     list-style: none;
     padding-inline-start: 0;
     margin-block-end: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
   }
 
   .breadcrumbs__item {
-    display: inline;
+    display: inline-flex;
+    align-items: center;
     margin-block-start: 0;
   }
 
   .breadcrumbs__item + .breadcrumbs__item::before {
-    content: " / ";
+    content: "/";
     color: var(--color-text-muted);
-    margin-inline: var(--space-xs);
+    margin-inline-end: var(--space-xs);
+  }
+
+  /* Внутрішня навігація «На цій сторінці» */
+  .page-toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-m);
+    padding: var(--space-m);
+    margin-block-end: var(--space-l);
+  }
+
+  .page-toc__title {
+    margin-block-end: 0;
+  }
+
+  .page-toc__list {
+    list-style: none;
+    padding-inline-start: 0;
+    margin-block-end: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  .page-toc__item {
+    margin-block-start: 0;
   }
 
   /* Попередження / інформаційне повідомлення */
@@ -392,22 +462,126 @@
     padding: var(--space-m);
   }
 
-  /* Список і картка каталогу */
+  /* 4. Панель фільтрів і чипи категорій на основі radio (Flexbox) */
+  .filter-bar {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-m);
+    padding: var(--space-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .filter-bar__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-m);
+  }
+
+  .filter-bar__field {
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+    margin-block-end: 0;
+  }
+
+  .filter-bar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    flex: none;
+  }
+
+  .chips-group {
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-s);
+    padding: var(--space-s) var(--space-m) var(--space-m);
+    min-inline-size: 0;
+  }
+
+  .chips-group__legend {
+    font-weight: 700;
+    padding-inline: var(--space-xs);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-block-start: var(--space-xs);
+  }
+
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.35rem;
+    padding-inline: 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-border);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 0.925rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Візуально приховане поле radio, але доступне для клавіатури і скрінрідерів */
+  .chip__input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .chip:hover {
+    background-color: var(--color-surface-subtle);
+    border-color: var(--color-accent);
+  }
+
+  .chip:has(.chip__input:checked) {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    border-color: var(--color-accent);
+  }
+
+  .chip:has(.chip__input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* 5. Список і картка каталогу (Flexbox з перенесенням і притисканням низу картки) */
   .catalog-list {
     list-style: none;
     padding-inline-start: 0;
+    margin-block-end: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l);
   }
 
-  .catalog-list__item + .catalog-list__item {
-    margin-block-start: var(--space-l);
+  .catalog-list__item {
+    margin-block-start: 0;
+    flex: 1 1 18rem;
+    min-inline-size: 0;
+    display: flex;
   }
 
   .device-card {
+    inline-size: 100%;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border-subtle);
     border-radius: var(--radius-m);
     padding: var(--space-l);
     box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
   }
 
   /* Стан «немає в наявності» — приглушення картки через :has() (Варіант 9) */
@@ -417,9 +591,19 @@
     border-style: dashed;
   }
 
+  .device-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+  }
+
   .device-card__title {
-    font-size: 1.3rem;
-    margin-block-end: var(--space-s);
+    font-size: 1.25rem;
+    margin-block-end: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   .device-card__title a {
@@ -431,10 +615,28 @@
   }
 
   .device-card__image {
-    max-inline-size: 22rem;
+    inline-size: 100%;
     border-radius: var(--radius-s);
     border: 1px solid var(--color-border-subtle);
-    margin-block: var(--space-m);
+    margin-block: var(--space-xs);
+  }
+
+  .device-card__summary,
+  .device-card__specs {
+    margin-block-end: 0;
+    font-size: 0.95rem;
+  }
+
+  /* Нижня частина картки (ціна, рік та посилання на деталі), притиснута донизу */
+  .device-card__footer {
+    margin-block-start: auto;
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--color-border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-s);
   }
 
   .device-card__badge {
@@ -456,9 +658,18 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .device-card__details-link {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .device-card__details-link:hover {
+    text-decoration: underline;
+  }
+
   .device-card__status {
     display: inline-block;
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     font-weight: 600;
     padding-block: 0.15rem;
     padding-inline: 0.5rem;
@@ -476,13 +687,35 @@
     border: 1px solid var(--color-error);
   }
 
-  /* Обмеження ширини основного тексту на сторінках деталей і «Про проєкт» */
+  /* 6. Сторінка деталей: зображення та характеристики поруч (Flexbox) */
   .prose-block {
     max-inline-size: 65ch;
   }
 
+  .details-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-l);
+    margin-block-end: var(--space-xl);
+  }
+
+  .details-hero__media {
+    flex: 1 1 20rem;
+    min-inline-size: 0;
+  }
+
+  .details-hero__specs {
+    flex: 1 1 24rem;
+    min-inline-size: 0;
+  }
+
+  .details-hero__specs h2 {
+    margin-block-start: 0;
+  }
+
   .device-figure {
-    margin-block: var(--space-m);
+    margin-block: 0;
   }
 
   .device-figure__caption {
@@ -491,20 +724,60 @@
     margin-block-start: var(--space-xs);
   }
 
-  /* Числові комірки в таблицях */
+  /* Пари «назва — значення» у списку визначень у рядок */
+  .specs-list {
+    margin-block-end: 0;
+  }
+
+  .specs-list__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-m);
+    padding-block: var(--space-s);
+    border-block-end: 1px solid var(--color-border-subtle);
+  }
+
+  .specs-list__row:first-child {
+    padding-block-start: 0;
+  }
+
+  .specs-list__row:last-child {
+    border-block-end: none;
+    padding-block-end: 0;
+  }
+
+  .specs-list__term {
+    flex: 0 0 12rem;
+    min-inline-size: 0;
+  }
+
+  .specs-list__desc {
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+  }
+
+  /* Числові комірки та дії в таблицях */
   .data-table__num {
     text-align: end;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
   }
 
-  /* Форми адміністратора, фільтрації та відвідувача */
+  .table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  /* 7. Форми адміністратора та відвідувача (Flexbox) */
   .form {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border-subtle);
     border-radius: var(--radius-m);
     padding: var(--space-l);
-    max-inline-size: 40rem;
+    max-inline-size: 42rem;
   }
 
   .form__fieldset {
@@ -530,10 +803,19 @@
     margin-block-end: var(--space-xs);
   }
 
+  /* Група перемикачів (оцінка 1–5) у рядок через Flexbox + gap */
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+  }
+
   .form__label--inline {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
     font-weight: 500;
-    margin-inline-end: var(--space-m);
     cursor: pointer;
   }
 
@@ -548,7 +830,6 @@
     border-radius: var(--radius-s);
   }
 
-  /* Стан некоректного значення після взаємодії (:user-invalid) */
   .form__control:user-invalid {
     border-color: var(--color-error);
     border-width: 2.5px;
@@ -562,7 +843,6 @@
     margin-block-end: var(--space-m);
   }
 
-  /* Додаткова не-кольорова ознака помилки на підказці поруч із невалідним полем */
   .form__group:has(.form__control:user-invalid) + .form__hint {
     color: var(--color-error);
     font-weight: 600;
@@ -576,20 +856,30 @@
     accent-color: var(--color-accent);
     inline-size: 1.1rem;
     block-size: 1.1rem;
-    vertical-align: middle;
-    margin-inline-end: var(--space-xs);
+    margin: 0;
+    flex: none;
+  }
+
+  /* Група кнопок форми через Flexbox + gap */
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    margin-block-end: 0;
   }
 
   /* Кнопки */
   .btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding-block: var(--space-s);
     padding-inline: var(--space-l);
     border-radius: var(--radius-s);
     border: 1.5px solid transparent;
     font-weight: 600;
     cursor: pointer;
-    margin-inline-end: var(--space-s);
   }
 
   .btn--primary {
