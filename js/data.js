@@ -203,5 +203,101 @@ export const DEVICES = [
       { modification: 'Zenbook 14 OLED Ultra 5 / 16 / 512', feature: 'Core Ultra 5 125H, 16 ГБ ОЗП, SSD 512 ГБ', price: 38999 },
       { modification: 'Zenbook 14 OLED Ultra 7 / 16 / 1TB', feature: 'Core Ultra 7 155H, 16 ГБ ОЗП, SSD 1 ТБ', price: 44999 }
     ]
-  }
+  },
+  {
+      id: 'd9',
+      title: 'Європейський хаб Satechi USB-C Multiport V2',
+      category: 'Акустика',
+      price: 3499,
+      inStock: true,
+      addedAt: '2024-07-10',
+      image: './assets/img/speaker.jpg',
+      imageAlt: 'Алюмінієвий USB-C адаптер Satechi Multiport V2',
+      specs: 'USB-C PD 100 Вт, HDMI 4K 60 Гц, Gigabit Ethernet, кардрідер SD.',
+      summary:
+        'Багатопортовий алюмінієвий адаптер для ноутбуків із підтримкою наскрізної зарядки Power Delivery до 100 Вт та виведення зображення 4K 60 Гц.',
+      manufacturer: 'Satechi',
+      specsList: [
+        ['Виробник', 'Satechi'],
+        ['Відеовихід', 'HDMI 2.0 до 4K 60 Гц'],
+        ['Живлення', 'USB-C Power Delivery до 100 Вт'],
+        ['Мережа та карти', 'RJ45 Gigabit Ethernet, SD / microSD UHS-I']
+      ],
+      variants: [
+        { modification: 'Satechi Multiport V2 Space Gray', feature: 'Колір Space Gray, кабель 15 см', price: 3499 },
+        { modification: 'Satechi Multiport V2 Silver', feature: 'Колір Silver, кабель 15 см', price: 3499 }
+      ]
+    },
+    {
+      id: 'd10',
+      title: 'Ігрова портативна консоль ASUS ROG Ally X',
+      category: 'Планшет',
+      price: 44999,
+      inStock: true,
+      addedAt: '2024-08-22',
+      image: './assets/img/tablet.jpg',
+      imageAlt: 'Портативна ігрова консоль ASUS ROG Ally X чорного кольору',
+      specs: '7" Full HD IPS 120 Гц, AMD Ryzen Z1 Extreme, 24 ГБ ОЗП, SSD 1 ТБ.',
+      summary:
+        'Портативна ігрова система на Windows 11 зі збільшеним акумулятором 80 Вт·год, 24 ГБ швидкої пам’яті LPDDR5X та двома портами USB-C.',
+      manufacturer: 'ASUSTeK Computer Inc.',
+      specsList: [
+        ['Виробник', 'ASUS'],
+        ['Дисплей', '7" IPS сенсорний, 1920 × 1080, 120 Гц, FreeSync Premium'],
+        ['Процесор', 'AMD Ryzen Z1 Extreme (8 ядер Zen 4, графіка RDNA 3)'],
+        ['Пам’ять', '24 ГБ LPDDR5X-7500, SSD M.2 2280 1 ТБ'],
+        ['Акумулятор', '80 Вт·год, зарядка 65 Вт USB-C']
+      ],
+      variants: [
+        { modification: 'ASUS ROG Ally X 24/1TB', feature: '24 ГБ ОЗП, SSD 1 ТБ, акумулятор 80 Вт·год', price: 44999 }
+      ]
+    },
+    {
+      id: 'd11',
+      title: 'Їжачок-маячок Apple AirTag 4-Pack',
+      category: 'Смарт-годинник',
+      price: 4799,
+      inStock: true,
+      addedAt: '2023-11-05',
+      image: './assets/img/watch.jpg',
+      imageAlt: 'Комплект із чотирьох пошукових трекерів Apple AirTag',
+      specs: 'Чип Apple U1 Ultra Wideband, Bluetooth LE, захист IP67, батарея CR2032.',
+      summary:
+        'Комплект із чотирьох компактних трекерів для пошуку ключів, рюкзака та багажу через мережу «Локатор» із функцією точного наведення.',
+      manufacturer: 'Apple Inc.',
+      specsList: [
+        ['Виробник', 'Apple Inc.'],
+        ['Бездротовий зв’язок', 'Bluetooth LE, чип надширокосмугового зв’язку U1, NFC'],
+        ['Захист корпусу', 'IP67 (до 30 хв на глибині до 1 м)'],
+        ['Живлення', 'Змінна батарейка CR2032 (до 1 року роботи)']
+      ],
+      variants: [
+        { modification: 'Apple AirTag 1-Pack', feature: '1 трекер у комплекті', price: 1399 },
+        { modification: 'Apple AirTag 4-Pack', feature: 'Комплект із 4 трекерів', price: 4799 }
+      ]
+    },
+    {
+      id: 'd12',
+      title: 'Ґаджет-перекладач Timekettle WT2 Edge',
+      category: 'Навушники',
+      price: 11999,
+      inStock: false,
+      addedAt: '2024-05-18',
+      image: './assets/img/headphones.jpg',
+      imageAlt: 'Навушники-перекладачі у реальному часі Timekettle WT2 Edge',
+      specs: 'Двосторонній синхронний переклад 40 мов, шумозаглушення ENC, Bluetooth 5.0.',
+      summary:
+        'Розумні навушники-перекладачі для живого спілкування без пауз із підтримкою 40 мов та офлайн-пакетів.',
+      manufacturer: 'Timekettle Technologies',
+      specsList: [
+        ['Виробник', 'Timekettle'],
+        ['Підтримка мов', '40 мов та 93 акценти онлайн, 13 мовних пар офлайн'],
+        ['Режими роботи', 'Синхронний, дотик, динамік, прослуховування'],
+        ['Автономність', 'До 3 годин безперервного перекладу + 12 годин із кейсом']
+      ],
+      variants: [
+        { modification: 'Timekettle WT2 Edge Online', feature: 'Базова версія з онлайн-перекладом', price: 11999 },
+        { modification: 'Timekettle WT2 Edge Offline', feature: 'З попередньо завантаженими офлайн-пакетами', price: 13999 }
+      ]
+    }
 ];
