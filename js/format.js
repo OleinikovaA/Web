@@ -1,31 +1,60 @@
 const priceFormatter = new Intl.NumberFormat('uk-UA', {
-  style: 'currency',
-  currency: 'UAH',
-  maximumFractionDigits: 0
+    style: 'currency',
+    currency: 'UAH',
+    maximumFractionDigits: 0,
 });
-
 const dateFormatter = new Intl.DateTimeFormat('uk-UA', {
-  dateStyle: 'long',
-  timeZone: 'UTC'
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
 });
-
 const pluralRules = new Intl.PluralRules('uk-UA');
-
 export function formatPrice(price) {
-  return priceFormatter.format(price);
+    return priceFormatter.format(price);
 }
-
 export function formatDate(isoDate) {
-  return dateFormatter.format(new Date(isoDate));
+    const [yearPart, monthPart, dayPart] = isoDate.split('-');
+    const year = Number(yearPart);
+    const month = Number(monthPart);
+    const day = Number(dayPart);
+    const date = new Date(year, month - 1, day);
+    return dateFormatter.format(date);
 }
-
 export function pluralize(count, forms) {
-  const category = pluralRules.select(count);
-  return forms[category] ?? forms.other;
+    const rule = pluralRules.select(count);
+    switch (rule) {
+        case 'one':
+        case 'few':
+        case 'many':
+            return forms[rule];
+        default:
+            return forms.other;
+    }
 }
-
 export function buildDetailsUrl(id) {
-  const url = new URL('./details.html', window.location.href);
-  url.searchParams.set('id', id);
-  return `${url.pathname}${url.search}`;
+    return `details.html?id=${encodeURIComponent(id)}`;
 }
+export function assertNever(value) {
+    throw new Error(`Неочікуване значення: ${String(value)}`);
+}
+export function deviceTypeLabel(type) {
+    switch (type) {
+        case 'Телефон':
+            return 'Смартфони та телефони';
+        case 'Ноутбук':
+            return 'Ноутбуки та ультрабуки';
+        case 'Навушники':
+            return 'Бездротові та студійні навушники';
+        case 'Смарт-годинник':
+            return 'Смарт-годинники та фітнес-трекери';
+        case 'Планшет':
+            return 'Планшети для роботи та творчості';
+        case 'Акустика':
+            return 'Портативна та домашня акустика';
+        case 'Камери':
+            return 'Фото- та відеокамери';
+        default:
+            return assertNever(type);
+    }
+}
+//# sourceMappingURL=format.js.map

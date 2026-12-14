@@ -1,60 +1,46 @@
 import { buildDetailsUrl, formatDate, formatPrice } from './format.js';
 import { requireElement } from './dom.js';
 import { createHighlightedText } from './highlight.js';
-
 export function createCard(item, template, query = '') {
-  const fragment = template.content.cloneNode(true);
-  const listItem = requireElement('.catalog-list__item', fragment);
-  const card = requireElement('.device-card', listItem);
-
-  card.id = `device-${item.id}`;
-  card.dataset.id = item.id;
-
-  const badge = requireElement('.device-card__badge', card);
-  badge.textContent = item.category;
-
-  const status = requireElement('.device-card__status', card);
-  status.dataset.inStock = String(item.inStock);
-  status.textContent = item.inStock ? 'Є в наявності' : 'Немає в наявності';
-
-  const detailsHref = buildDetailsUrl(item.id);
-
-  const titleLink = requireElement('.device-card__title a', card);
-  titleLink.href = detailsHref;
-  titleLink.replaceChildren(...createHighlightedText(item.title, query));
-
-  const image = requireElement('.device-card__image', card);
-  image.src = item.image;
-  image.alt = item.imageAlt;
-  image.title = item.title;
-
-  const specsText = requireElement('.device-card__specs-text', card);
-  specsText.textContent = `${item.specs} `;
-
-  const addedTime = requireElement('.device-card__date', card);
-  addedTime.dateTime = item.addedAt;
-  addedTime.textContent = `(${formatDate(item.addedAt)})`;
-
-  const descriptionId = `description-${item.id}`;
-  const toggleBtn = requireElement('[data-action="toggle-description"]', card);
-  toggleBtn.setAttribute('aria-controls', descriptionId);
-  toggleBtn.setAttribute('aria-expanded', 'false');
-
-  const summary = requireElement('.device-card__summary', card);
-  summary.id = descriptionId;
-  summary.hidden = true;
-  summary.textContent = item.summary;
-
-  const priceEl = requireElement('.device-card__price', card);
-  priceEl.value = String(item.price);
-  priceEl.textContent = formatPrice(item.price);
-
-  const favBtn = requireElement('[data-action="favorite"]', card);
-  favBtn.setAttribute('aria-pressed', 'false');
-  favBtn.setAttribute('aria-label', `Додати ${item.title} у вибране`);
-
-  const detailsLink = requireElement('.device-card__details-link', card);
-  detailsLink.href = detailsHref;
-
-  return listItem;
+    const fragment = template.content.cloneNode(true);
+    const listItem = requireElement('.catalog-list__item', fragment);
+    const card = requireElement('.device-card', listItem);
+    card.id = `device-${item.id}`;
+    card.dataset.id = item.id;
+    const badge = requireElement('.device-card__badge', card);
+    badge.textContent = item.category;
+    const status = requireElement('.device-card__status', card);
+    status.dataset.inStock = String(item.inStock);
+    status.textContent = item.inStock ? 'Є в наявності' : 'Немає в наявності';
+    const detailsHref = buildDetailsUrl(item.id);
+    const titleLink = requireElement('.device-card__title a', card);
+    titleLink.href = detailsHref;
+    titleLink.replaceChildren(...createHighlightedText(item.title, query));
+    const image = requireElement('.device-card__image', card);
+    image.src = item.image;
+    image.alt = item.imageAlt;
+    image.title = item.title;
+    const specsText = requireElement('.device-card__specs-text', card);
+    specsText.textContent = `${item.specs} `;
+    const addedTime = requireElement('.device-card__date', card);
+    addedTime.dateTime = item.addedAt;
+    addedTime.textContent = `(${formatDate(item.addedAt)})`;
+    const descriptionId = `description-${item.id}`;
+    const toggleBtn = requireElement('[data-action="toggle-description"]', card);
+    toggleBtn.setAttribute('aria-controls', descriptionId);
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    const summary = requireElement('.device-card__summary', card);
+    summary.id = descriptionId;
+    summary.hidden = true;
+    summary.textContent = item.summary;
+    const priceEl = requireElement('.device-card__price', card);
+    priceEl.value = String(item.price);
+    priceEl.textContent = formatPrice(item.price);
+    const favBtn = requireElement('[data-action="favorite"]', card);
+    favBtn.setAttribute('aria-pressed', 'false');
+    favBtn.setAttribute('aria-label', `Додати ${item.title} у вибране`);
+    const detailsLink = requireElement('.device-card__details-link', card);
+    detailsLink.href = detailsHref;
+    return listItem;
 }
+//# sourceMappingURL=card.js.map

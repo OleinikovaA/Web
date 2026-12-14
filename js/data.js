@@ -1,303 +1,263 @@
 export const DEVICES = [
-  {
-    id: 'd1',
-    title: 'Apple iPhone 16 Pro',
-    category: 'Телефон',
-    price: 54999,
-    inStock: true,
-    addedAt: '2024-09-20',
-    image: './assets/img/phone.jpg',
-    imageAlt: 'Смартфон Apple iPhone 16 Pro — вигляд спереду та ззаду',
-    specs: '6.3" OLED 120 Гц, A18 Pro, 256 ГБ, камера 48 Мп (2024).',
-    summary:
-      'Флагманський смартфон із титановою рамкою Grade 5, сенсорною кнопкою Camera Control, записом відео 4K 120 к/с та автономністю до 27 годин відтворення відео.',
-    manufacturer: 'Apple Inc.',
-    specsList: [
-      ['Виробник', 'Apple Inc.'],
-      ['Дисплей', '6.3" Super Retina XDR OLED, 2622 × 1206 пікселів, ProMotion 120 Гц'],
-      ['Процесор', 'Apple A18 Pro (6 ядер CPU, 6 ядер GPU, 16-ядерний Neural Engine)'],
-      ['Основна камера', '48 Мп Fusion + 48 Мп надширококутна + 12 Мп телефото (5x зум)'],
-      ['Операційна система', 'iOS 18'],
-      ['Інтерфейси', 'USB-C (USB 3 до 10 Гбіт/с), Wi-Fi 7, Bluetooth 5.3, NFC']
-    ],
-    variants: [
-      { modification: 'iPhone 16 Pro 128 GB', feature: '128 ГБ, 8 ГБ ОЗП, титановий корпус', price: 49999 },
-      { modification: 'iPhone 16 Pro 256 GB', feature: '256 ГБ, 8 ГБ ОЗП, запис ProRes 4K', price: 54999 },
-      { modification: 'iPhone 16 Pro 512 GB', feature: '512 ГБ, 8 ГБ ОЗП, титановий корпус', price: 64999 },
-      { modification: 'iPhone 16 Pro 1 TB', feature: '1 ТБ, 8 ГБ ОЗП, максимальна конфігурація', price: 74999 }
-    ]
-  },
-  {
-    id: 'd2',
-    title: 'Apple MacBook Air 13 M3',
-    category: 'Ноутбук',
-    price: 49500,
-    inStock: true,
-    addedAt: '2024-03-08',
-    image: './assets/img/laptop.jpg',
-    imageAlt: 'Ноутбук Apple MacBook Air 13 M3 з відкритим дисплеєм',
-    specs: '13.6" Liquid Retina, 16 ГБ ОЗП, SSD 512 ГБ, 1.24 кг (2024).',
-    summary:
-      'Тонкий безшумний ультрабук без активного охолодження на базі 3-нм чипа Apple M3 для програмування та роботи в дорозі.',
-    manufacturer: 'Apple Inc.',
-    specsList: [
-      ['Виробник', 'Apple Inc.'],
-      ['Дисплей', '13.6" Liquid Retina IPS, 2560 × 1664 пікселів, 500 ніт'],
-      ['Процесор', 'Apple M3 (8 ядер CPU, 10 ядер GPU, 16-ядерний Neural Engine)'],
-      ['Автономність', 'До 18 годин роботи від акумулятора 52.6 Вт·год'],
-      ['Вага та товщина', '1.24 кг, 11.3 мм']
-    ],
-    variants: [
-      { modification: 'MacBook Air 13 M3 8/256 GB', feature: '8 ГБ ОЗП, SSD 256 ГБ, GPU 8 ядер', price: 42999 },
-      { modification: 'MacBook Air 13 M3 16/512 GB', feature: '16 ГБ ОЗП, SSD 512 ГБ, GPU 10 ядер', price: 49500 },
-      { modification: 'MacBook Air 13 M3 24/1 TB', feature: '24 ГБ ОЗП, SSD 1 ТБ, GPU 10 ядер', price: 61999 }
-    ]
-  },
-  {
-    id: 'd3',
-    title: 'Sony WH-1000XM5',
-    category: 'Навушники',
-    price: 13999,
-    inStock: true,
-    addedAt: '2023-05-15',
-    image: './assets/img/headphones.jpg',
-    imageAlt: 'Бездротові навушники Sony WH-1000XM5 чорного кольору',
-    specs: 'Bluetooth 5.2, LDAC, ANC, до 30 год роботи (2022).',
-    summary:
-      'Повнорозмірні навушники з інтелектуальним шумозаглушенням на базі двох процесорів.',
-    manufacturer: 'Sony Corporation',
-    specsList: [
-      ['Виробник', 'Sony Corporation'],
-      ['Тип конструкції', 'Повнорозмірні закриті, амбушури з м’якої екошкіри'],
-      ['Шумозаглушення', 'Активне ANC (8 мікрофонів, процесори V1 + QN1)'],
-      ['Кодеки та зв’язок', 'Bluetooth 5.2, SBC, AAC, LDAC, Multipoint'],
-      ['Автономність', 'До 30 годин із ANC, швидка зарядка USB-PD (3 хв = 3 год)']
-    ],
-    variants: [
-      { modification: 'Sony WH-1000XM5 Black', feature: 'Чорний матовий корпус, чохол у комплекті', price: 13999 },
-      { modification: 'Sony WH-1000XM5 Silver', feature: 'Сріблястий корпус, чохол у комплекті', price: 14299 }
-    ]
-  },
-  {
-    id: 'd4',
-    title: 'Garmin Venu 3',
-    category: 'Смарт-годинник',
-    price: 18499,
-    inStock: false,
-    addedAt: '2024-01-19',
-    image: './assets/img/watch.jpg',
-    imageAlt: 'Смарт-годинник Garmin Venu 3 із круглим AMOLED-дисплеєм',
-    specs: '1.4" AMOLED, GPS, пульсоксиметр, до 14 днів автономності (2023).',
-    summary:
-      'Спортивний смарт-годинник із вбудованим мікрофоном, розширеним аналізом сну, пульсоксиметром та підтримкою понад 30 спортивних профілів.',
-    manufacturer: 'Garmin Ltd.',
-    specsList: [
-      ['Виробник', 'Garmin Ltd.'],
-      ['Дисплей', '1.4" AMOLED, 454 × 454 пікселів, Corning Gorilla Glass 3'],
-      ['Навігація', 'GPS, GLONASS, Galileo'],
-      ['Водозахист', '5 ATM (плавання в басейні)'],
-      ['Автономність', 'До 14 днів у режимі смарт-годинника']
-    ],
-    variants: [
-      { modification: 'Garmin Venu 3S (41 мм)', feature: 'Компактний корпус 41 мм, ремінець 18 мм', price: 17999 },
-      { modification: 'Garmin Venu 3 (45 мм)', feature: 'Стандартний корпус 45 мм, ремінець 22 мм', price: 18499 }
-    ]
-  },
-  {
-    id: 'd5',
-    title: 'Samsung Galaxy Tab S9',
-    category: 'Планшет',
-    price: 32999,
-    inStock: true,
-    addedAt: '2023-08-11',
-    image: './assets/img/tablet.jpg',
-    imageAlt: 'Планшет Samsung Galaxy Tab S9 зі стилусом S Pen',
-    specs: '11" Dynamic AMOLED 2X, Snapdragon 8 Gen 2, IP68, S Pen (2023).',
-    summary:
-      'Захищений від води та пилу за стандартом IP68 планшет зі стилусом S Pen у комплекті та чотирма динаміками AKG.',
-    manufacturer: 'Samsung Electronics',
-    specsList: [
-      ['Виробник', 'Samsung Electronics'],
-      ['Дисплей', '11" Dynamic AMOLED 2X, 2560 × 1600 пікселів, 120 Гц, HDR10+'],
-      ['Процесор', 'Qualcomm Snapdragon 8 Gen 2 for Galaxy'],
-      ['Захист корпусу', 'IP68 (планшет і стилус S Pen)'],
-      ['Акумулятор', '8400 мА·год, швидка зарядка 45 Вт']
-    ],
-    variants: [
-      { modification: 'Galaxy Tab S9 Wi-Fi 8/128 GB', feature: 'Wi-Fi 6E, 8 ГБ ОЗП, 128 ГБ + microSD', price: 29999 },
-      { modification: 'Galaxy Tab S9 Wi-Fi 12/256 GB', feature: 'Wi-Fi 6E, 12 ГБ ОЗП, 256 ГБ + microSD', price: 32999 },
-      { modification: 'Galaxy Tab S9 5G 12/256 GB', feature: 'Модуль 5G + eSIM, 12 ГБ ОЗП, 256 ГБ', price: 37999 }
-    ]
-  },
-  {
-    id: 'd6',
-    title: 'JBL Charge 5',
-    category: 'Акустика',
-    price: 6499,
-    inStock: true,
-    addedAt: '2022-04-12',
-    image: './assets/img/speaker.jpg',
-    imageAlt: 'Портативна Bluetooth-колонка JBL Charge 5',
-    specs: '40 Вт RMS, IP67, Bluetooth 5.1, функція Powerbank (2021).',
-    summary:
-      'Портативна акустика з пасивними випромінювачами, захистом від води IP67 та вбудованим повербанком на 7500 мА·год.',
-    manufacturer: 'Harman International (JBL)',
-    specsList: [
-      ['Виробник', 'JBL / Harman'],
-      ['Потужність', '30 Вт НЧ-динамік + 10 Вт ВЧ-твітер (40 Вт RMS)'],
-      ['Захист корпусу', 'IP67 (повний захист від пилу та занурення у воду)'],
-      ['Акумулятор', '7500 мА·год, до 20 годин відтворення, USB-A вихід Powerbank']
-    ],
-    variants: [
-      { modification: 'JBL Charge 5 Black', feature: 'Класичний чорний корпус, Bluetooth 5.1', price: 6499 },
-      { modification: 'JBL Charge 5 Wi-Fi', feature: 'Підтримка Wi-Fi 6, AirPlay, Chromecast, Dolby Atmos', price: 8999 }
-    ]
-  },
-  {
-    id: 'd7',
-    title: 'Samsung Galaxy S25 Ultra Titanium Black Enterprise Edition 512 GB',
-    category: 'Телефон',
-    price: 63999,
-    inStock: true,
-    addedAt: '2025-02-07',
-    image: './assets/img/phone.jpg',
-    imageAlt: 'Флагманський смартфон Samsung Galaxy S25 Ultra із титановою рамкою та стилусом',
-    specs: '6.9" QHD+ Dynamic AMOLED 2X 120 Гц, Snapdragon 8 Elite, 200 Мп.',
-    summary:
-      'Смартфон із вбудованим стилусом S Pen, антивідблисковим склом Corning Gorilla Armor 2, перископічним зумом 5x та розширеними функціями Galaxy AI для роботи з документами й кодом.',
-    manufacturer: 'Samsung Electronics',
-    specsList: [
-      ['Виробник', 'Samsung Electronics'],
-      ['Дисплей', '6.9" Dynamic AMOLED 2X, 3120 × 1440 пікселів, 1–120 Гц'],
-      ['Процесор', 'Snapdragon 8 Elite for Galaxy (3 нм)'],
-      ['Камери', '200 Мп основна + 50 Мп ультраширока + 50 Мп перископ 5x + 10 Мп 3x'],
-      ['Особливості', 'Вбудований S Pen, титанова рамка, захист IP68']
-    ],
-    variants: [
-      { modification: 'Galaxy S25 Ultra 12/256 GB', feature: '12 ГБ ОЗП, 256 ГБ UFS 4.0', price: 55999 },
-      { modification: 'Galaxy S25 Ultra 12/512 GB', feature: '12 ГБ ОЗП, 512 ГБ UFS 4.0', price: 59999 },
-      { modification: 'Galaxy S25 Ultra Enterprise 512 GB', feature: 'Розширена гарантія Knox Suite, 512 ГБ', price: 63999 }
-    ]
-  },
-  {
-    id: 'd8',
-    title: 'ASUS Zenbook 14 OLED UX3405',
-    category: 'Ноутбук',
-    price: 44999,
-    inStock: true,
-    addedAt: '2024-06-14',
-    image: './assets/img/laptop.jpg',
-    imageAlt: 'Ультрабук ASUS Zenbook 14 OLED у металевому корпусі',
-    specs: '14" 3K OLED 120 Гц, Intel Core Ultra 7 155H, 16 ГБ, SSD 1 ТБ.',
-    summary:
-      'Компактний металевий ноутбук вагою 1.2 кг із контрастним OLED-екраном 120 Гц і ємним акумулятором 75 Вт·год.',
-    manufacturer: 'ASUSTeK Computer Inc.',
-    specsList: [
-      ['Виробник', 'ASUS'],
-      ['Дисплей', '14" ASUS Lumina OLED, 2880 × 1800 пікселів, 120 Гц, 100% DCI-P3'],
-      ['Процесор', 'Intel Core Ultra 7 155H (16 ядер, NPU Intel AI Boost)'],
-      ['Порти', '2 × Thunderbolt 4, USB 3.2 Gen 1 Type-A, HDMI 2.1, аудіороз’єм 3.5 мм'],
-      ['Акумулятор та вага', '75 Вт·год, вага 1.20 кг']
-    ],
-    variants: [
-      { modification: 'Zenbook 14 OLED Ultra 5 / 16 / 512', feature: 'Core Ultra 5 125H, 16 ГБ ОЗП, SSD 512 ГБ', price: 38999 },
-      { modification: 'Zenbook 14 OLED Ultra 7 / 16 / 1TB', feature: 'Core Ultra 7 155H, 16 ГБ ОЗП, SSD 1 ТБ', price: 44999 }
-    ]
-  },
-  {
-      id: 'd9',
-      title: 'Європейський хаб Satechi USB-C Multiport V2',
-      category: 'Акустика',
-      price: 3499,
-      inStock: true,
-      addedAt: '2024-07-10',
-      image: './assets/img/speaker.jpg',
-      imageAlt: 'Алюмінієвий USB-C адаптер Satechi Multiport V2',
-      specs: 'USB-C PD 100 Вт, HDMI 4K 60 Гц, Gigabit Ethernet, кардрідер SD.',
-      summary:
-        'Багатопортовий алюмінієвий адаптер для ноутбуків із підтримкою наскрізної зарядки Power Delivery до 100 Вт та виведення зображення 4K 60 Гц.',
-      manufacturer: 'Satechi',
-      specsList: [
-        ['Виробник', 'Satechi'],
-        ['Відеовихід', 'HDMI 2.0 до 4K 60 Гц'],
-        ['Живлення', 'USB-C Power Delivery до 100 Вт'],
-        ['Мережа та карти', 'RJ45 Gigabit Ethernet, SD / microSD UHS-I']
-      ],
-      variants: [
-        { modification: 'Satechi Multiport V2 Space Gray', feature: 'Колір Space Gray, кабель 15 см', price: 3499 },
-        { modification: 'Satechi Multiport V2 Silver', feature: 'Колір Silver, кабель 15 см', price: 3499 }
-      ]
+    {
+        id: 'd1',
+        title: 'Apple iPhone 16 Pro',
+        category: 'Телефон',
+        modelCode: 'TC-1001',
+        price: 54999,
+        inStock: true,
+        warrantyMonths: 12,
+        addedAt: '2024-09-20',
+        image: './assets/img/phone.jpg',
+        imageAlt: 'Смартфон Apple iPhone 16 Pro — вигляд спереду та ззаду',
+        specs: '6.3" OLED 120 Гц, A18 Pro, 256 ГБ, камера 48 Мп (2024).',
+        summary: 'Флагманський смартфон із титановою рамкою Grade 5, сенсорною кнопкою Camera Control, записом відео 4K 120 к/с та автономністю до 27 годин відтворення відео.',
+        manufacturer: 'Apple Inc.',
+        specsList: [
+            ['Дисплей', '6.3" Super Retina XDR OLED, 2622×1206, ProMotion 120 Гц'],
+            ['Процесор', 'Apple A18 Pro (6 ядер CPU, 6 ядер GPU, 16-ядерний Neural Engine)'],
+            ['Основна камера', '48 Мп Fusion + 48 Мп надширококутна + 12 Мп 5× телефото'],
+            ['Автономність', 'До 27 годин відтворення відео, швидка зарядка MagSafe 25 Вт'],
+            ['Захист корпусу', 'IP68 (занурення до 6 м до 30 хв), панель Ceramic Shield'],
+        ],
+        variants: [
+            { modification: '128 ГБ / Natural Titanium', feature: 'Базовий обсяг накопичувача', price: 49999 },
+            { modification: '256 ГБ / Desert Titanium', feature: 'Запис ProRes 4K 120 к/с напряму', price: 54999 },
+            { modification: '512 ГБ / Black Titanium', feature: 'Розширене сховище для фото та відео', price: 64999 },
+        ],
     },
     {
-      id: 'd10',
-      title: 'Ігрова портативна консоль ASUS ROG Ally X',
-      category: 'Планшет',
-      price: 44999,
-      inStock: true,
-      addedAt: '2024-08-22',
-      image: './assets/img/tablet.jpg',
-      imageAlt: 'Портативна ігрова консоль ASUS ROG Ally X чорного кольору',
-      specs: '7" Full HD IPS 120 Гц, AMD Ryzen Z1 Extreme, 24 ГБ ОЗП, SSD 1 ТБ.',
-      summary:
-        'Портативна ігрова система на Windows 11 зі збільшеним акумулятором 80 Вт·год, 24 ГБ швидкої пам’яті LPDDR5X та двома портами USB-C.',
-      manufacturer: 'ASUSTeK Computer Inc.',
-      specsList: [
-        ['Виробник', 'ASUS'],
-        ['Дисплей', '7" IPS сенсорний, 1920 × 1080, 120 Гц, FreeSync Premium'],
-        ['Процесор', 'AMD Ryzen Z1 Extreme (8 ядер Zen 4, графіка RDNA 3)'],
-        ['Пам’ять', '24 ГБ LPDDR5X-7500, SSD M.2 2280 1 ТБ'],
-        ['Акумулятор', '80 Вт·год, зарядка 65 Вт USB-C']
-      ],
-      variants: [
-        { modification: 'ASUS ROG Ally X 24/1TB', feature: '24 ГБ ОЗП, SSD 1 ТБ, акумулятор 80 Вт·год', price: 44999 }
-      ]
+        id: 'd2',
+        title: 'Samsung Galaxy S25 Ultra Titanium Black Enterprise Edition 512 GB',
+        category: 'Телефон',
+        modelCode: 'SG-2500',
+        price: 63999,
+        inStock: true,
+        warrantyMonths: 24,
+        addedAt: '2025-02-07',
+        image: './assets/img/phone.jpg',
+        imageAlt: 'Смартфон Samsung Galaxy S25 Ultra із стилусом S Pen',
+        specs: '6.9" Dynamic AMOLED 2X, Snapdragon 8 Elite, S Pen, 512 ГБ (2025).',
+        summary: 'Бізнес-флагман із вбудованим електронним пером S Pen, титановим корпусом, 200-мегапіксельним сенсором та розширеним пакетом безпеки Samsung Knox.',
+        manufacturer: 'Samsung Electronics',
+        specsList: [
+            ['Дисплей', '6.9" Dynamic AMOLED 2X, QHD+, 1–120 Гц, Gorilla Armor 2'],
+            ['Процесор', 'Qualcomm Snapdragon 8 Elite for Galaxy (3 нм)'],
+            ['Камери', '200 Мп основна + 50 Мп 5× перископ + 50 Мп надширококутна'],
+            ['Акумулятор', '5000 мА·год, дротова зарядка 45 Вт, бездротова Qi2'],
+            ['Комплектація', 'Вбудований стилус S Pen із низькою затримкою'],
+        ],
+        variants: [
+            { modification: '256 ГБ / Titanium Silverblue', feature: 'Стандартна конфігурація', price: 57999 },
+            { modification: '512 ГБ / Titanium Black Enterprise', feature: 'Корпоративна ліцензія Knox Suite', price: 63999 },
+        ],
     },
     {
-      id: 'd11',
-      title: 'Їжачок-маячок Apple AirTag 4-Pack',
-      category: 'Смарт-годинник',
-      price: 4799,
-      inStock: true,
-      addedAt: '2023-11-05',
-      image: './assets/img/watch.jpg',
-      imageAlt: 'Комплект із чотирьох пошукових трекерів Apple AirTag',
-      specs: 'Чип Apple U1 Ultra Wideband, Bluetooth LE, захист IP67, батарея CR2032.',
-      summary:
-        'Комплект із чотирьох компактних трекерів для пошуку ключів, рюкзака та багажу через мережу «Локатор» із функцією точного наведення.',
-      manufacturer: 'Apple Inc.',
-      specsList: [
-        ['Виробник', 'Apple Inc.'],
-        ['Бездротовий зв’язок', 'Bluetooth LE, чип надширокосмугового зв’язку U1, NFC'],
-        ['Захист корпусу', 'IP67 (до 30 хв на глибині до 1 м)'],
-        ['Живлення', 'Змінна батарейка CR2032 (до 1 року роботи)']
-      ],
-      variants: [
-        { modification: 'Apple AirTag 1-Pack', feature: '1 трекер у комплекті', price: 1399 },
-        { modification: 'Apple AirTag 4-Pack', feature: 'Комплект із 4 трекерів', price: 4799 }
-      ]
+        id: 'd3',
+        title: 'Apple MacBook Air 13 M3',
+        category: 'Ноутбук',
+        modelCode: 'MB-1303',
+        price: 49500,
+        inStock: true,
+        warrantyMonths: 12,
+        addedAt: '2024-03-08',
+        image: './assets/img/laptop.jpg',
+        imageAlt: 'Ультрабук Apple MacBook Air 13 з чипом M3 у кольорі Midnight',
+        specs: '13.6" Liquid Retina, Apple M3, 16 ГБ RAM, 512 ГБ SSD (2024).',
+        summary: 'Безшумний ультрабук без активного охолодження вагою 1.24 кг із підтримкою двох зовнішніх моніторів та роботою від батареї до 18 годин.',
+        manufacturer: 'Apple Inc.',
+        specsList: [
+            ['Дисплей', '13.6" Liquid Retina IPS, 2560×1664, 500 ніт, P3'],
+            ['Чип', 'Apple M3 (8-ядерний CPU, 10-ядерний GPU, апаратний ray tracing)'],
+            ['Пам’ять', '16 ГБ об’єднаної пам’яті LPDDR5, 512 ГБ NVMe SSD'],
+            ['Порти', 'MagSafe 3, 2× Thunderbolt / USB 4, аудіороз’єм 3.5 мм'],
+            ['Автономність', 'До 18 годин роботи в інтернеті, адаптер 35 Вт Dual USB-C'],
+        ],
+        variants: [
+            { modification: '8 ГБ / 256 ГБ SSD', feature: 'Базова модель для навчання та офісу', price: 42999 },
+            { modification: '16 ГБ / 512 ГБ SSD', feature: 'Оптимальна конфігурація для розробки', price: 49500 },
+        ],
     },
     {
-      id: 'd12',
-      title: 'Ґаджет-перекладач Timekettle WT2 Edge',
-      category: 'Навушники',
-      price: 11999,
-      inStock: false,
-      addedAt: '2024-05-18',
-      image: './assets/img/headphones.jpg',
-      imageAlt: 'Навушники-перекладачі у реальному часі Timekettle WT2 Edge',
-      specs: 'Двосторонній синхронний переклад 40 мов, шумозаглушення ENC, Bluetooth 5.0.',
-      summary:
-        'Розумні навушники-перекладачі для живого спілкування без пауз із підтримкою 40 мов та офлайн-пакетів.',
-      manufacturer: 'Timekettle Technologies',
-      specsList: [
-        ['Виробник', 'Timekettle'],
-        ['Підтримка мов', '40 мов та 93 акценти онлайн, 13 мовних пар офлайн'],
-        ['Режими роботи', 'Синхронний, дотик, динамік, прослуховування'],
-        ['Автономність', 'До 3 годин безперервного перекладу + 12 годин із кейсом']
-      ],
-      variants: [
-        { modification: 'Timekettle WT2 Edge Online', feature: 'Базова версія з онлайн-перекладом', price: 11999 },
-        { modification: 'Timekettle WT2 Edge Offline', feature: 'З попередньо завантаженими офлайн-пакетами', price: 13999 }
-      ]
-    }
+        id: 'd4',
+        title: 'ASUS Zenbook 14 OLED UX3405',
+        category: 'Ноутбук',
+        modelCode: 'AZ-3405',
+        price: 44999,
+        inStock: true,
+        warrantyMonths: 24,
+        addedAt: '2024-05-14',
+        image: './assets/img/laptop.jpg',
+        imageAlt: 'Ноутбук ASUS Zenbook 14 OLED з тонким алюмінієвим корпусом',
+        specs: '14" 3K OLED 120 Гц, Intel Core Ultra 7 155H, 16 ГБ, 1 ТБ SSD (2024).',
+        summary: 'Тонкий металевий ультрабук товщиною 14.9 мм із яскравим OLED-екраном 100% DCI-P3, акумулятором 75 Вт·год та повним набором повнорозмірних портів.',
+        manufacturer: 'ASUSTeK Computer Inc.',
+        specsList: [
+            ['Дисплей', '14" ASUS Lumina OLED, 2880×1800, 120 Гц, 0.2 мс'],
+            ['Процесор', 'Intel Core Ultra 7 155H (16 ядер, NPU Intel AI Boost)'],
+            ['Накопичувач', '1 ТБ PCIe 4.0 NVMe M.2 SSD'],
+            ['Інтерфейси', '2× Thunderbolt 4, 1× USB 3.2 Gen 1 Type-A, HDMI 2.1'],
+            ['Вага та корпус', '1.20 кг, сертифікація надійності MIL-STD-810H'],
+        ],
+        variants: [
+            { modification: 'Core Ultra 5 / 16 ГБ / 512 ГБ', feature: 'Базова версія', price: 38999 },
+            { modification: 'Core Ultra 7 / 16 ГБ / 1 ТБ', feature: 'Максимальний накопичувач 1 ТБ', price: 44999 },
+        ],
+    },
+    {
+        id: 'd5',
+        title: 'Sony WH-1000XM5',
+        category: 'Навушники',
+        modelCode: 'XM-1000',
+        price: 13499,
+        inStock: true,
+        warrantyMonths: 24,
+        addedAt: '2022-05-20',
+        image: './assets/img/headphones.jpg',
+        imageAlt: 'Повнорозмірні бездротові навушники Sony WH-1000XM5',
+        specs: 'Bluetooth 5.2, LDAC, активне шумозаглушення ANC, до 30 год (2022).',
+        summary: 'Повнорозмірні навушники з двома процесорами шумозаглушення (V1 та QN1), 8 мікрофонами для чітких дзвінків і підтримкою кодека високої роздільної здатності LDAC.',
+        manufacturer: 'Sony Corporation',
+        specsList: [
+            ['Тип конструкції', 'Повнорозмірні закриті, драйвери 30 мм із вуглецевого волокна'],
+            ['Шумозаглушення', 'Процесор HD Noise Cancelling QN1 + чип V1, 8 мікрофонів'],
+            ['Бездротовий зв’язок', 'Bluetooth 5.2, Multipoint (2 пристрої), SBC, AAC, LDAC'],
+            ['Автономність', 'До 30 год з ANC, швидка зарядка 3 хв = 3 год роботи'],
+            ['Вага', '250 г, жорсткий складаний чохол у комплекті'],
+        ],
+        variants: [
+            { modification: 'Black', feature: 'Класичний матовий чорний колір', price: 13499 },
+            { modification: 'Platinum Silver', feature: 'Світло-сріблясте оздоблення', price: 13799 },
+        ],
+    },
+    {
+        id: 'd6',
+        title: 'Apple AirPods Pro 2 USB-C',
+        category: 'Навушники',
+        modelCode: 'AP-2002',
+        price: 10299,
+        inStock: true,
+        warrantyMonths: 12,
+        addedAt: '2023-09-22',
+        image: './assets/img/headphones.jpg',
+        imageAlt: 'Бездротові TWS-навушники Apple AirPods Pro 2 із футляром MagSafe USB-C',
+        specs: 'Чип H2, адаптивне ANC, MagSafe кейс USB-C, IP54 (2023).',
+        summary: 'Внутрішньоканальні навушники з чипом Apple H2, режимом адаптивної прозорості, персоналізованим просторовим аудіо та пило- і вологозахистом IP54.',
+        manufacturer: 'Apple Inc.',
+        specsList: [
+            ['Аудіочип', 'Apple H2 у навушниках + чип U1 у зарядному футлярі'],
+            ['Режими звуку', 'Активне шумозаглушення, адаптивна прозорість, виявлення розмови'],
+            ['Автономність', 'До 6 год на одному заряді та до 30 год із кейсом MagSafe'],
+            ['Захист', 'IP54 для навушників і зарядного футляра'],
+            ['Роз’єм', 'USB-C, підтримка зарядки MagSafe та Qi'],
+        ],
+        variants: [
+            { modification: 'USB-C MagSafe Case', feature: 'Актуальна версія з підтримкою Lossless для Vision Pro', price: 10299 },
+        ],
+    },
+    {
+        id: 'd7',
+        title: 'Garmin Venu 3',
+        category: 'Смарт-годинник',
+        modelCode: 'GV-3000',
+        price: 18499,
+        inStock: false,
+        warrantyMonths: null,
+        addedAt: '2023-08-30',
+        image: './assets/img/watch.jpg',
+        imageAlt: 'Смарт-годинник Garmin Venu 3 з круглим AMOLED-дисплеєм',
+        specs: '1.4" AMOLED, GPS, пульсоксиметр, дзвінки з зап’ястя, до 14 днів (2023).',
+        summary: 'Спортивний смарт-годинник із детальним моніторингом сну, рівня енергії Body Battery, вбудованим динаміком і мікрофоном та автономністю до двох тижнів.',
+        manufacturer: 'Garmin Ltd.',
+        specsList: [
+            ['Дисплей', '1.4" AMOLED, 454×454 пікселів, скло Corning Gorilla Glass 3'],
+            ['Навігація', 'GPS, GLONASS, Galileo, барометричний альтиметр, компас'],
+            ['Датчики здоров’я', 'Garmin Elevate Gen 5 (пульс, SpO2, варіабельність серцевого ритму)'],
+            ['Автономність', 'До 14 днів у режимі смарт-годинника, до 26 год із GPS'],
+            ['Водозахист', '5 ATM (плавання в басейні та відкритій воді)'],
+        ],
+        variants: [
+            { modification: '45 мм / Whitestone Silver', feature: 'Сталевий безель та силіконовий ремінець', price: 18499 },
+            { modification: '45 мм / Black Slate', feature: 'Темний корпус із безелем Slate', price: 18999 },
+        ],
+    },
+    {
+        id: 'd8',
+        title: 'Apple Watch Series 10 46mm',
+        category: 'Смарт-годинник',
+        modelCode: 'AW-1046',
+        price: 19999,
+        inStock: true,
+        warrantyMonths: 12,
+        addedAt: '2024-09-20',
+        image: './assets/img/watch.jpg',
+        imageAlt: 'Смарт-годинник Apple Watch Series 10 із ширококутним OLED-екраном',
+        specs: 'Ширококутний LTPO3 OLED, чип S10, датчик глибини та температури води (2024).',
+        summary: 'Найтонший годинник Apple товщиною 9.7 мм із найбільшим ширококутним дисплеєм, швидкою зарядкою до 80% за 30 хвилин та датчиком температури води.',
+        manufacturer: 'Apple Inc.',
+        specsList: [
+            ['Дисплей', 'Always-On Retina LTPO3 OLED, до 2000 ніт, широкі кути огляду'],
+            ['Процесор', 'Apple S10 SiP із 4-ядерним Neural Engine'],
+            ['Датчики', 'ЕКГ, пульс, температура тіла, глибиномір до 6 м, температура води'],
+            ['Зарядка', 'Швидка зарядка: 0–80% приблизно за 30 хвилин'],
+            ['Водозахист', 'WR50 (плавання та снорклінг до 6 м)'],
+        ],
+        variants: [
+            { modification: '42 мм / Aluminium Jet Black', feature: 'Компактний корпус', price: 18499 },
+            { modification: '46 мм / Aluminium Silver', feature: 'Збільшений екран 46 мм', price: 19999 },
+        ],
+    },
+    {
+        id: 'd9',
+        title: 'Apple iPad Air 11 M2',
+        category: 'Планшет',
+        modelCode: 'IA-1102',
+        price: 27999,
+        inStock: true,
+        warrantyMonths: 12,
+        addedAt: '2024-05-15',
+        image: './assets/img/tablet.jpg',
+        imageAlt: 'Планшет Apple iPad Air 11 з підтримкою Apple Pencil Pro',
+        specs: '11" Liquid Retina, Apple M2, 128 ГБ, підтримка Apple Pencil Pro (2024).',
+        summary: 'Універсальний планшет для конспектів, малювання та монтажу відео з потужним чипом M2, горизонтальною фронтальною камерою 12 Мп та Wi-Fi 6E.',
+        manufacturer: 'Apple Inc.',
+        specsList: [
+            ['Дисплей', '11" Liquid Retina IPS, 2360×1640, антиблікове покриття, True Tone'],
+            ['Чип', 'Apple M2 (8-ядерний CPU, 9-ядерний GPU)'],
+            ['Камери', '12 Мп основна 4K + 12 Мп ландшафтна фронтальна з Center Stage'],
+            ['Аксесуари', 'Сумісність з Apple Pencil Pro та Magic Keyboard'],
+            ['Бездротові мережі', 'Wi-Fi 6E (802.11ax), Bluetooth 5.3, USB-C 10 Гбіт/с'],
+        ],
+        variants: [
+            { modification: '128 ГБ Wi-Fi / Space Gray', feature: 'Базова модель для навчання', price: 27999 },
+            { modification: '256 ГБ Wi-Fi / Blue', feature: 'Подвоєний обсяг сховища', price: 32499 },
+        ],
+    },
+    {
+        id: 'd10',
+        title: 'JBL Charge 5',
+        category: 'Акустика',
+        modelCode: 'JB-5005',
+        price: 6299,
+        inStock: true,
+        warrantyMonths: 12,
+        addedAt: '2021-04-12',
+        image: './assets/img/speaker.jpg',
+        imageAlt: 'Портативна Bluetooth-колонка JBL Charge 5',
+        specs: '40 Вт RMS, IP67, до 20 год автономності, вбудований Powerbank (2021).',
+        summary: 'Портативна акустична система із окремим високочастотним твітером, двома пасивними випромінювачами басів, захистом IP67 та функцією заряджання смартфонів.',
+        manufacturer: 'Harman International',
+        specsList: [
+            ['Потужність', '30 Вт НЧ-динамік + 10 Вт ВЧ-твітер (40 Вт RMS)'],
+            ['Частотний діапазон', '60 Гц – 20 кГц, співвідношення сигнал/шум > 80 дБ'],
+            ['Акумулятор', '7500 мА·год (27 Вт·год), до 20 годин відтворення музики'],
+            ['Додатково', 'USB-A вихід Powerbank (5 В / 2 А), режим JBL PartyBoost'],
+            ['Захист корпусу', 'IP67 (повний захист від пилу та занурення у воду)'],
+        ],
+        variants: [
+            { modification: 'Black', feature: 'Класичне чорне тканинне покриття', price: 6299 },
+            { modification: 'Squad Camo', feature: 'Камуфляжне виконання', price: 6499 },
+        ],
+    },
 ];
+//# sourceMappingURL=data.js.map

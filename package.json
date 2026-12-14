@@ -1,0 +1,16 @@
+{
+  "name": "techcatalog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TechCatalog — каталог гаджетів та техніки (Варіант №9)",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "checks": "tsc && node js/checks.js"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

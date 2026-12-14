@@ -1,16 +1,16 @@
 import { DEVICES } from './data.js';
+import { lookupItem } from './collection.js';
 import { requireElement } from './dom.js';
 import { renderDeviceDetails, renderNotFound } from './details.js';
-
-const detailsContainer = requireElement('#details-container');
-const detailsTemplate = requireElement('#device-details-template');
+const params = new URLSearchParams(window.location.search);
+const deviceId = params.get('id');
+const detailsContainer = requireElement('#details-root');
 const breadcrumbCurrent = requireElement('#breadcrumb-current');
-
-const deviceId = new URLSearchParams(window.location.search).get('id');
-const foundDevice = deviceId ? DEVICES.find((item) => item.id === deviceId) : undefined;
-
-if (foundDevice) {
-  renderDeviceDetails(foundDevice, detailsContainer, detailsTemplate, breadcrumbCurrent);
-} else {
-  renderNotFound(detailsContainer, breadcrumbCurrent);
+const lookupResult = lookupItem(DEVICES, deviceId);
+if (lookupResult.status === 'found') {
+    renderDeviceDetails(lookupResult.item, detailsContainer, null, breadcrumbCurrent);
 }
+else {
+    renderNotFound(detailsContainer, breadcrumbCurrent);
+}
+//# sourceMappingURL=details-page.js.map
