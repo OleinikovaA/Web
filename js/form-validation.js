@@ -1,7 +1,19 @@
+import { getFields } from './form-fields.js';
 import { getNativeMessage } from './messages.js';
+import { ADMIN_RULES } from './validators.js';
+export function toRuleMap(rules) {
+    return new Map(Object.entries(rules).filter((entry) => entry[1] !== undefined));
+}
+export function getRules(ruleMap, name) {
+    return ruleMap.get(name) ?? [];
+}
 export function getFieldErrorElement(field, form) {
+    if (field.id === '') {
+        return null;
+    }
     const errorId = `${field.id}-error`;
-    return form.querySelector(`#${CSS.escape(errorId)}`);
+    const el = form.querySelector(`#${CSS.escape(errorId)}`);
+    return el instanceof HTMLElement ? el : null;
 }
 export function showFieldError(field, message, form) {
     field.setAttribute('aria-invalid', 'true');
@@ -18,38 +30,46 @@ export function clearFieldError(field, form) {
     }
 }
 export function validateRadioGroup(groupName, form, messageText) {
-    const radios = Array.from(form.querySelectorAll(`input[type="radio"][name="${CSS.escape(groupName)}"]`));
-    if (radios.length === 0) {
+    const radios = Array.from(form.querySelectorAll(`input[type="radio"][name="${CSS.escape(groupName)}"]`)).filter((el) => el instanceof HTMLInputElement);
+    const firstRadio = radios[0];
+    if (firstRadio === undefined) {
         return '';
     }
-    const fieldset = radios[0].closest('fieldset');
+    const fieldset = firstRadio.closest('fieldset');
     const errorEl = form.querySelector(`#${CSS.escape(groupName)}-error`);
     const isChecked = radios.some((radio) => radio.checked);
     if (!isChecked) {
-        radios.forEach((radio) => radio.setCustomValidity(messageText));
+        for (const radio of radios) {
+            radio.setCustomValidity(messageText);
+        }
         if (fieldset !== null) {
             fieldset.setAttribute('aria-invalid', 'true');
         }
-        if (errorEl !== null) {
+        if (errorEl instanceof HTMLElement) {
             errorEl.textContent = messageText;
         }
         return messageText;
     }
-    radios.forEach((radio) => radio.setCustomValidity(''));
+    for (const radio of radios) {
+        radio.setCustomValidity('');
+    }
     if (fieldset !== null) {
         fieldset.removeAttribute('aria-invalid');
     }
-    if (errorEl !== null) {
+    if (errorEl instanceof HTMLElement) {
         errorEl.textContent = '';
     }
     return '';
 }
-export function validateField(field, rules, context, form) {
-    if (field.type === 'radio') {
+export function validateField(field, ruleMap, context, form) {
+    if (field instanceof HTMLInputElement && field.type === 'radio') {
         return validateRadioGroup(field.name, form, field.dataset.groupMessage ?? 'Оберіть один із варіантів.');
     }
     field.setCustomValidity('');
-    if (field.type === 'checkbox' && field.required && !field.checked) {
+    if (field instanceof HTMLInputElement &&
+        field.type === 'checkbox' &&
+        field.required &&
+        !field.checked) {
         const msg = field.dataset.requiredMessage ?? 'Позначте цей прапорець для продовження.';
         field.setCustomValidity(msg);
         showFieldError(field, msg, form);
@@ -60,7 +80,7 @@ export function validateField(field, rules, context, form) {
         showFieldError(field, nativeMessage, form);
         return nativeMessage;
     }
-    const fieldRules = rules[field.name] ?? [];
+    const fieldRules = getRules(ruleMap, field.name);
     for (const rule of fieldRules) {
         const customMessage = rule(field.value, context);
         if (customMessage !== '') {
@@ -96,14 +116,16 @@ export function renderErrorSummary(errors, summaryBox) {
     summaryBox.hidden = false;
     summaryBox.focus();
 }
-export function validateForm(form, rules, context, summaryBox) {
+export function validateForm(form, ruleMap, context, summaryBox) {
     const errors = [];
     const checkedGroups = new Set();
-    for (const field of Array.from(form.elements)) {
-        if (!field.name || field.disabled || field.type === 'hidden') {
+    for (const field of getFields(form)) {
+        if (field.name === '' ||
+            field.disabled ||
+            (field instanceof HTMLInputElement && field.type === 'hidden')) {
             continue;
         }
-        if (field.type === 'radio') {
+        if (field instanceof HTMLInputElement && field.type === 'radio') {
             if (checkedGroups.has(field.name)) {
                 continue;
             }
@@ -111,22 +133,25 @@ export function validateForm(form, rules, context, summaryBox) {
             const msg = validateRadioGroup(field.name, form, field.dataset.groupMessage ?? 'Оберіть один із варіантів.');
             if (msg !== '') {
                 const legend = field.closest('fieldset')?.querySelector('legend');
+                const legendText = legend?.textContent?.trim();
                 errors.push({
                     fieldId: field.id,
-                    label: legend ? legend.textContent.trim() : field.name,
-                    message: msg
+                    label: legendText !== undefined && legendText !== ''
+                        ? legendText
+                        : field.name,
+                    message: msg,
                 });
             }
             continue;
         }
-        const msg = validateField(field, rules, context, form);
+        const msg = validateField(field, ruleMap, context, form);
         if (msg !== '') {
             const labelEl = form.querySelector(`label[for="${CSS.escape(field.id)}"]`);
-            const labelText = labelEl ? labelEl.textContent.replace(':', '').trim() : field.name;
+            const rawLabel = labelEl?.textContent?.replace(':', '').trim();
             errors.push({
                 fieldId: field.id,
-                label: labelText,
-                message: msg
+                label: rawLabel !== undefined && rawLabel !== '' ? rawLabel : field.name,
+                message: msg,
             });
         }
     }

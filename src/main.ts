@@ -1,9 +1,12 @@
+import type { FilterState } from './types/filter-state.js';
 import { DEVICES } from './data.js';
 import { requireElement } from './dom.js';
 import { renderCatalog } from './catalog.js';
 import { handleCatalogClick, updateFavoritesCounter } from './actions.js';
 import { applyFilters } from './collection.js';
 import { DEFAULT_STATE, readFilterState } from './filters.js';
+import { isCategoryFilter, isSortKey } from './guards.js';
+import { getNamedField, isFormField } from './form-fields.js';
 import { debounce } from './debounce.js';
 import { renderStats } from './stats.js';
 import { pluralize } from './format.js';
@@ -12,22 +15,10 @@ const FOUND_FORMS = {
   one: 'пристрій',
   few: 'пристрої',
   many: 'пристроїв',
-  other: 'пристроїв'
+  other: 'пристроїв',
 };
 
-const ALLOWED_CATEGORIES = new Set([
-  'Усі',
-  'Телефон',
-  'Ноутбук',
-  'Навушники',
-  'Смарт-годинник',
-  'Планшет',
-  'Акустика',
-  'Камери'
-]);
-const ALLOWED_SORTS = new Set(['title-asc', 'price-asc', 'price-desc', 'date-desc']);
-
-function readStateFromUrl() {
+function readStateFromUrl(): FilterState {
   const params = new URLSearchParams(window.location.search);
   const query = params.get('query') ?? DEFAULT_STATE.query;
   const rawCategory = params.get('category') ?? DEFAULT_STATE.category;
@@ -35,18 +26,33 @@ function readStateFromUrl() {
 
   return {
     query,
-    category: ALLOWED_CATEGORIES.has(rawCategory) ? rawCategory : DEFAULT_STATE.category,
-    sort: ALLOWED_SORTS.has(rawSort) ? rawSort : DEFAULT_STATE.sort
+    category: isCategoryFilter(rawCategory)
+      ? rawCategory
+      : DEFAULT_STATE.category,
+    sort: isSortKey(rawSort) ? rawSort : DEFAULT_STATE.sort,
   };
 }
 
-function syncFormWithState(form, state) {
-  form.elements.query.value = state.query;
-  form.elements.category.value = state.category;
-  form.elements.sort.value = state.sort;
+function syncFormWithState(form: HTMLFormElement, state: FilterState): void {
+  const queryField = getNamedField(form, 'query');
+  if (queryField !== null) {
+    queryField.value = state.query;
+  }
+
+  const categoryInput = form.elements.namedItem('category');
+  if (categoryInput instanceof RadioNodeList) {
+    categoryInput.value = state.category;
+  } else if (categoryInput instanceof Element && isFormField(categoryInput)) {
+    categoryInput.value = state.category;
+  }
+
+  const sortField = getNamedField(form, 'sort');
+  if (sortField !== null) {
+    sortField.value = state.sort;
+  }
 }
 
-function syncUrlWithState(state) {
+function syncUrlWithState(state: FilterState): void {
   const url = new URL(window.location.href);
   if (state.query.trim() !== '') {
     url.searchParams.set('query', state.query);
@@ -69,24 +75,24 @@ function syncUrlWithState(state) {
   window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
 }
 
-const filterForm = requireElement('#filter-form');
-const catalogList = requireElement('#catalog-list');
-const cardTemplate = requireElement('#device-card-template');
-const favoritesCounter = requireElement('#favorites-counter');
-const resultsStatus = requireElement('#results-status');
-const statsSummary = requireElement('#stats-summary');
-const statsCategories = requireElement('#stats-categories');
+const filterForm = requireElement('#filter-form', HTMLFormElement);
+const catalogList = requireElement('#catalog-list', HTMLUListElement);
+const cardTemplate = requireElement('#device-card-template', HTMLTemplateElement);
+const favoritesCounter = requireElement('#favorites-counter', HTMLElement);
+const resultsStatus = requireElement('#results-status', HTMLElement);
+const statsSummary = requireElement('#stats-summary', HTMLElement);
+const statsCategories = requireElement('#stats-categories', HTMLElement);
 
-let currentState = readStateFromUrl();
+let currentState: FilterState = readStateFromUrl();
 syncFormWithState(filterForm, currentState);
 
-function updatePage() {
+function updatePage(): void {
   const filteredDevices = applyFilters(DEVICES, currentState);
 
   renderCatalog(filteredDevices, catalogList, cardTemplate, {
     query: currentState.query,
     category: currentState.category,
-    hasData: DEVICES.length > 0
+    hasData: DEVICES.length > 0,
   });
 
   renderStats(filteredDevices, statsSummary, statsCategories);
@@ -98,26 +104,30 @@ function updatePage() {
 }
 
 const handleSearchInput = debounce(() => {
-  currentState = readFilterState(filterForm);
+  currentState = readFilterState(new FormData(filterForm));
   updatePage();
 }, 250);
 
 filterForm.addEventListener('input', (event) => {
-  if (event.target.name === 'query') {
+  if (event.target instanceof Element && isFormField(event.target) && event.target.name === 'query') {
     handleSearchInput();
   }
 });
 
 filterForm.addEventListener('change', (event) => {
-  if (event.target.name === 'category' || event.target.name === 'sort') {
-    currentState = readFilterState(filterForm);
+  if (
+    event.target instanceof Element &&
+    isFormField(event.target) &&
+    (event.target.name === 'category' || event.target.name === 'sort')
+  ) {
+    currentState = readFilterState(new FormData(filterForm));
     updatePage();
   }
 });
 
 filterForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  currentState = readFilterState(filterForm);
+  currentState = readFilterState(new FormData(filterForm));
   updatePage();
 });
 
@@ -127,12 +137,15 @@ filterForm.addEventListener('reset', () => {
 });
 
 catalogList.addEventListener('click', (event) => {
-  const resetBtn = event.target.closest('[data-action="reset-filters"]');
-  if (resetBtn !== null && catalogList.contains(resetBtn)) {
-    filterForm.reset();
-    return;
+  if (event.target instanceof Element) {
+    const resetBtn = event.target.closest('[data-action="reset-filters"]');
+    if (resetBtn !== null && catalogList.contains(resetBtn)) {
+      filterForm.reset();
+      return;
+    }
   }
-  handleCatalogClick(event, favoritesCounter);
+  handleCatalogClick(event, catalogList, favoritesCounter, resultsStatus);
 });
 
 updatePage();
+

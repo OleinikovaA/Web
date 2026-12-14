@@ -1,7 +1,11 @@
+import type { Gadget } from './types/gadget.js';
+import type { LookupResult } from './collection.js';
 import { formatDate, formatPrice } from './format.js';
-import { requireElement } from './dom.js';
 
-export function renderNotFound(container, breadcrumbCurrent) {
+export function renderNotFound(
+  container: HTMLElement,
+  breadcrumbCurrent: HTMLElement,
+): void {
   document.title = 'Позицію не знайдено — TechCatalog';
   breadcrumbCurrent.textContent = 'Позицію не знайдено';
 
@@ -24,7 +28,11 @@ export function renderNotFound(container, breadcrumbCurrent) {
   container.replaceChildren(section);
 }
 
-export function renderDeviceDetails(item, container, _template, breadcrumbCurrent) {
+export function renderDeviceDetails(
+  item: Gadget,
+  container: HTMLElement,
+  breadcrumbCurrent: HTMLElement,
+): void {
   document.title = `${item.title} — TechCatalog`;
   breadcrumbCurrent.textContent = item.title;
 
@@ -39,9 +47,11 @@ export function renderDeviceDetails(item, container, _template, breadcrumbCurren
 
   const metaP = document.createElement('p');
   metaP.className = 'device-card__meta';
+
   const badge = document.createElement('span');
   badge.className = 'device-card__badge';
   badge.textContent = item.category;
+
   const status = document.createElement('span');
   status.className = 'device-card__status';
   status.dataset.inStock = String(item.inStock);
@@ -52,13 +62,16 @@ export function renderDeviceDetails(item, container, _template, breadcrumbCurren
 
   const mediaDiv = document.createElement('div');
   mediaDiv.className = 'details-hero__media';
+
   const figure = document.createElement('figure');
   figure.className = 'device-figure';
+
   const image = document.createElement('img');
   image.className = 'device-card__image';
   image.src = item.image;
   image.alt = item.imageAlt;
   image.title = item.title;
+
   const caption = document.createElement('figcaption');
   caption.className = 'device-figure__caption';
   caption.textContent = `${item.manufacturer} • Код моделі: ${item.modelCode} • Додано: ${formatDate(item.addedAt)}`;
@@ -67,18 +80,22 @@ export function renderDeviceDetails(item, container, _template, breadcrumbCurren
 
   const specsDiv = document.createElement('div');
   specsDiv.className = 'details-hero__specs';
+
   const specsHeading = document.createElement('h2');
   specsHeading.textContent = 'Технічні характеристики';
+
   const specsList = document.createElement('dl');
   specsList.className = 'specs-list';
 
-  const specRows = [
+  const specRows: readonly (readonly [string, string])[] = [
     ['Категорія', item.category],
     ['Виробник', item.manufacturer],
     ['Базова ціна', formatPrice(item.price)],
     [
       'Гарантія',
-      item.warrantyMonths !== null ? `${item.warrantyMonths} міс.` : 'Не надається (немає в наявності)',
+      item.warrantyMonths !== null
+        ? `${item.warrantyMonths} міс.`
+        : 'Не надається (немає в наявності)',
     ],
     ...item.specsList,
   ];
@@ -86,12 +103,15 @@ export function renderDeviceDetails(item, container, _template, breadcrumbCurren
   const dlElements = specRows.map(([termText, descText]) => {
     const row = document.createElement('div');
     row.className = 'specs-list__row';
+
     const dt = document.createElement('dt');
     dt.className = 'specs-list__term';
     dt.textContent = termText;
+
     const dd = document.createElement('dd');
     dd.className = 'specs-list__desc';
     dd.textContent = descText;
+
     row.append(dt, dd);
     return row;
   });
@@ -102,8 +122,10 @@ export function renderDeviceDetails(item, container, _template, breadcrumbCurren
 
   const summarySection = document.createElement('section');
   summarySection.className = 'prose-block';
+
   const summaryH2 = document.createElement('h2');
   summaryH2.textContent = 'Огляд пристрою';
+
   const summaryP = document.createElement('p');
   summaryP.textContent = item.summary;
   summarySection.append(summaryH2, summaryP);
@@ -115,14 +137,18 @@ export function renderDeviceDetails(item, container, _template, breadcrumbCurren
   const table = document.createElement('table');
   const thead = document.createElement('thead');
   const headTr = document.createElement('tr');
-  for (const [colTitle, cls] of [
+  const headers: readonly (readonly [string, string])[] = [
     ['Модифікація', ''],
     ['Ключова особливість', ''],
     ['Ціна', 'data-table__num'],
-  ]) {
+  ];
+
+  for (const [colTitle, cls] of headers) {
     const th = document.createElement('th');
     th.scope = 'col';
-    if (cls) th.className = cls;
+    if (cls !== '') {
+      th.className = cls;
+    }
     th.textContent = colTitle;
     headTr.append(th);
   }
@@ -131,17 +157,22 @@ export function renderDeviceDetails(item, container, _template, breadcrumbCurren
   const tbody = document.createElement('tbody');
   const tableRows = item.variants.map((variant) => {
     const tr = document.createElement('tr');
+
     const th = document.createElement('th');
     th.scope = 'row';
     th.textContent = variant.modification;
+
     const featureTd = document.createElement('td');
     featureTd.textContent = variant.feature;
+
     const priceTd = document.createElement('td');
     priceTd.className = 'data-table__num';
+
     const dataEl = document.createElement('data');
     dataEl.value = String(variant.price);
     dataEl.textContent = formatPrice(variant.price);
     priceTd.append(dataEl);
+
     tr.append(th, featureTd, priceTd);
     return tr;
   });
@@ -157,4 +188,23 @@ export function renderDeviceDetails(item, container, _template, breadcrumbCurren
 
   variantsSection.append(variantsH2, table, backP);
   container.replaceChildren(heroSection, summarySection, variantsSection);
+}
+
+export function renderLookupResult(
+  result: LookupResult,
+  container: HTMLElement,
+  breadcrumbCurrent: HTMLElement,
+): void {
+  switch (result.status) {
+    case 'found':
+      renderDeviceDetails(result.item, container, breadcrumbCurrent);
+      break;
+    case 'not-found':
+      renderNotFound(container, breadcrumbCurrent);
+      break;
+    default: {
+      const unreachable: never = result;
+      throw new Error(`Невідомий статус пошуку: ${String(unreachable)}`);
+    }
+  }
 }

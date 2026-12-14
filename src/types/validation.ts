@@ -1,5 +1,6 @@
 import type { Gadget } from './gadget.js';
 
+
 export interface ValidationFormValues {
   inStock?: boolean;
 }
@@ -12,3 +13,4 @@ export interface ValidationContext {
 }
 
 export type Validator = (value: string, context: ValidationContext) => string;
+export type ValidationRules = Partial<Record<string, readonly Validator[]>>;

@@ -1,5 +1,4 @@
 import { formatDate, formatPrice } from './format.js';
-import { requireElement } from './dom.js';
 export function renderNotFound(container, breadcrumbCurrent) {
     document.title = 'Позицію не знайдено — TechCatalog';
     breadcrumbCurrent.textContent = 'Позицію не знайдено';
@@ -17,7 +16,7 @@ export function renderNotFound(container, breadcrumbCurrent) {
     section.append(heading, text, backLink);
     container.replaceChildren(section);
 }
-export function renderDeviceDetails(item, container, _template, breadcrumbCurrent) {
+export function renderDeviceDetails(item, container, breadcrumbCurrent) {
     document.title = `${item.title} — TechCatalog`;
     breadcrumbCurrent.textContent = item.title;
     const heroSection = document.createElement('section');
@@ -63,7 +62,9 @@ export function renderDeviceDetails(item, container, _template, breadcrumbCurren
         ['Базова ціна', formatPrice(item.price)],
         [
             'Гарантія',
-            item.warrantyMonths !== null ? `${item.warrantyMonths} міс.` : 'Не надається (немає в наявності)',
+            item.warrantyMonths !== null
+                ? `${item.warrantyMonths} міс.`
+                : 'Не надається (немає в наявності)',
         ],
         ...item.specsList,
     ];
@@ -95,15 +96,17 @@ export function renderDeviceDetails(item, container, _template, breadcrumbCurren
     const table = document.createElement('table');
     const thead = document.createElement('thead');
     const headTr = document.createElement('tr');
-    for (const [colTitle, cls] of [
+    const headers = [
         ['Модифікація', ''],
         ['Ключова особливість', ''],
         ['Ціна', 'data-table__num'],
-    ]) {
+    ];
+    for (const [colTitle, cls] of headers) {
         const th = document.createElement('th');
         th.scope = 'col';
-        if (cls)
+        if (cls !== '') {
             th.className = cls;
+        }
         th.textContent = colTitle;
         headTr.append(th);
     }
@@ -135,5 +138,19 @@ export function renderDeviceDetails(item, container, _template, breadcrumbCurren
     backP.append(backLink);
     variantsSection.append(variantsH2, table, backP);
     container.replaceChildren(heroSection, summarySection, variantsSection);
+}
+export function renderLookupResult(result, container, breadcrumbCurrent) {
+    switch (result.status) {
+        case 'found':
+            renderDeviceDetails(result.item, container, breadcrumbCurrent);
+            break;
+        case 'not-found':
+            renderNotFound(container, breadcrumbCurrent);
+            break;
+        default: {
+            const unreachable = result;
+            throw new Error(`Невідомий статус пошуку: ${String(unreachable)}`);
+        }
+    }
 }
 //# sourceMappingURL=details.js.map

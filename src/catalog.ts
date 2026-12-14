@@ -1,7 +1,24 @@
+import type { Gadget } from './types/gadget.js';
+import type { CategoryFilter } from './guards.js';
 import { createCard } from './card.js';
-import { DEFAULT_STATE } from './types/filter-state.js';
 
-export function createEmptyState({ hasData, query, category }) {
+export interface EmptyStateOptions {
+  hasData: boolean;
+  query: string;
+  category: CategoryFilter;
+}
+
+export interface RenderCatalogOptions {
+  query?: string;
+  category?: CategoryFilter;
+  hasData?: boolean;
+}
+
+export function createEmptyState({
+  hasData,
+  query,
+  category,
+}: EmptyStateOptions): HTMLLIElement {
   const emptyItem = document.createElement('li');
   emptyItem.className = 'catalog-list__empty';
 
@@ -14,7 +31,8 @@ export function createEmptyState({ hasData, query, category }) {
 
   const trimmedQuery = query.trim();
   const queryPart = trimmedQuery !== '' ? ` «${trimmedQuery}»` : '';
-  const categoryPart = category && category !== 'Усі' ? ` у категорії «${category}»` : '';
+  const categoryPart =
+    category !== 'Усі' ? ` у категорії «${category}»` : '';
   message.textContent = `За запитом${queryPart}${categoryPart} нічого не знайдено.`;
 
   const resetBtn = document.createElement('button');
@@ -27,7 +45,12 @@ export function createEmptyState({ hasData, query, category }) {
   return emptyItem;
 }
 
-export function renderCatalog(items, container, template, options = {}) {
+export function renderCatalog(
+  items: readonly Gadget[],
+  container: HTMLUListElement,
+  template: HTMLTemplateElement,
+  options: RenderCatalogOptions = {},
+): number {
   const { query = '', category = 'Усі', hasData = true } = options;
 
   if (items.length === 0) {
