@@ -1023,43 +1023,113 @@
     font-family: var(--font-mono);
     font-size: 0.9em;
   }
+
+  /* Лічильник вибраних позицій у шапці та кнопки станів у картках (ЛР8) */
+    .site-header__favorites {
+      margin-block-end: 0;
+      padding-block: var(--space-xs);
+      padding-inline: var(--space-s);
+      background-color: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .device-card__desc-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    .device-card__controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-s);
+    }
+
+    .btn--small {
+      padding-block: 0.3rem;
+      padding-inline: 0.65rem;
+      font-size: 0.875rem;
+    }
+
+    .btn[aria-pressed="true"],
+    .btn[aria-expanded="true"] {
+      background-color: var(--color-accent);
+      color: var(--color-accent-contrast);
+      border-color: var(--color-accent);
+    }
+
+    /* Виділення знайденого тексту, панель статистики та контекстний порожній стан (ЛР9) */
+      .search-highlight {
+        background-color: #fde047;
+        color: #0f172a;
+        padding-inline: 0.2em;
+        border-radius: 0.2rem;
+      }
+
+      .catalog-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--space-s);
+      }
+
+      .results-status {
+        margin-block-end: 0;
+        font-weight: 600;
+        color: var(--color-text-muted);
+      }
+
+      .stats-panel {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border-subtle);
+        border-radius: var(--radius-m);
+        padding: var(--space-m);
+      }
+
+      .stats-panel__sub {
+        margin-block-start: var(--space-m);
+        margin-block-end: var(--space-xs);
+        font-size: 1rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+        gap: var(--space-s);
+        margin-block-end: 0;
+      }
+
+      .stats-grid__item {
+        background-color: var(--color-surface-subtle);
+        border: 1px solid var(--color-border-subtle);
+        border-radius: var(--radius-s);
+        padding: var(--space-s);
+      }
+
+      .stats-grid__term {
+        font-size: 0.85rem;
+        color: var(--color-text-muted);
+      }
+
+      .stats-grid__value {
+        margin-inline-start: 0;
+        margin-block-start: 0.2rem;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--color-text);
+      }
+
+      .catalog-list__empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-s);
+      }
 }
 
-/* Лічильник вибраних позицій у шапці та кнопки станів у картках (ЛР8) */
-  .site-header__favorites {
-    margin-block-end: 0;
-    padding-block: var(--space-xs);
-    padding-inline: var(--space-s);
-    background-color: var(--color-surface-subtle);
-    border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-pill);
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  .device-card__desc-block {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-xs);
-  }
-
-  .device-card__controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-s);
-  }
-
-  .btn--small {
-    padding-block: 0.3rem;
-    padding-inline: 0.65rem;
-    font-size: 0.875rem;
-  }
-
-  .btn[aria-pressed="true"],
-  .btn[aria-expanded="true"] {
-    background-color: var(--color-accent);
-    color: var(--color-accent-contrast);
-    border-color: var(--color-accent);
-  }

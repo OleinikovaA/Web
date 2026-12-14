@@ -1,7 +1,8 @@
 import { buildDetailsUrl, formatDate, formatPrice } from './format.js';
 import { requireElement } from './dom.js';
+import { createHighlightedText } from './highlight.js';
 
-export function createCard(item, template) {
+export function createCard(item, template, query = '') {
   const fragment = template.content.cloneNode(true);
   const listItem = requireElement('.catalog-list__item', fragment);
   const card = requireElement('.device-card', listItem);
@@ -20,7 +21,7 @@ export function createCard(item, template) {
 
   const titleLink = requireElement('.device-card__title a', card);
   titleLink.href = detailsHref;
-  titleLink.textContent = item.title;
+  titleLink.replaceChildren(...createHighlightedText(item.title, query));
 
   const image = requireElement('.device-card__image', card);
   image.src = item.image;

@@ -32,53 +32,58 @@
 
     <section id="filters" aria-labelledby="filters-heading">
         <h2 id="filters-heading">Фільтрація та пошук пристроїв</h2>
-        <form class="filter-bar" action="#catalog" method="get">
+        <form id="filter-form" class="filter-bar" action="#catalog" method="get">
             <fieldset class="chips-group">
                 <legend class="chips-group__legend">Категорія гаджета</legend>
                 <div class="chips">
                     <label class="chip">
-                        <input class="chip__input" type="radio" name="category" value="all" checked />
+                        <input class="chip__input" type="radio" name="category" value="Усі" checked />
                         <span>Усі</span>
                     </label>
                     <label class="chip">
-                        <input class="chip__input" type="radio" name="category" value="smartphone" />
+                        <input class="chip__input" type="radio" name="category" value="Телефон" />
                         <span>Телефон</span>
                     </label>
                     <label class="chip">
-                        <input class="chip__input" type="radio" name="category" value="laptop" />
+                        <input class="chip__input" type="radio" name="category" value="Ноутбук" />
                         <span>Ноутбук</span>
                     </label>
                     <label class="chip">
-                        <input class="chip__input" type="radio" name="category" value="headphones" />
+                        <input class="chip__input" type="radio" name="category" value="Навушники" />
                         <span>Навушники</span>
                     </label>
                     <label class="chip">
-                        <input class="chip__input" type="radio" name="category" value="smartwatch" />
+                        <input class="chip__input" type="radio" name="category" value="Смарт-годинник" />
                         <span>Смарт-годинник</span>
                     </label>
                     <label class="chip">
-                        <input class="chip__input" type="radio" name="category" value="tablet" />
+                        <input class="chip__input" type="radio" name="category" value="Планшет" />
                         <span>Планшет</span>
                     </label>
                     <label class="chip">
-                        <input class="chip__input" type="radio" name="category" value="audio" />
+                        <input class="chip__input" type="radio" name="category" value="Акустика" />
                         <span>Акустика</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="category" value="Камери" />
+                        <span>Камери</span>
                     </label>
                 </div>
             </fieldset>
 
             <div class="filter-bar__row">
                 <p class="form__group filter-bar__field">
-                    <label class="form__label" for="search-query">Назва пристрою:</label>
-                    <input class="form__control" type="search" id="search-query" name="q" placeholder="Наприклад, MacBook або Sony..." />
+                    <label class="form__label" for="search-query">Назва або характеристика:</label>
+                    <input class="form__control" type="search" id="search-query" name="query" placeholder="Наприклад, OLED, Sony або iPhone..." />
                 </p>
 
                 <p class="form__group filter-bar__field">
-                    <label class="form__label" for="sort-price">Сортування за ціною:</label>
+                    <label class="form__label" for="sort-price">Сортування:</label>
                     <select class="form__control" id="sort-price" name="sort">
-                        <option value="default">За замовчуванням</option>
-                        <option value="price-asc">Від дешевших до дорожчих</option>
-                        <option value="price-desc">Від дорожчих до дешевших</option>
+                        <option value="title-asc">За назвою (А &rarr; Я)</option>
+                        <option value="price-asc">За ціною: спочатку дешевші</option>
+                        <option value="price-desc">За ціною: спочатку дорожчі</option>
+                        <option value="date-desc">За датою: спочатку нові</option>
                     </select>
                 </p>
 
@@ -90,8 +95,18 @@
         </form>
     </section>
 
+    <section id="catalog-stats" class="stats-panel" aria-labelledby="stats-heading">
+        <h2 id="stats-heading">Статистика відібраних пристроїв</h2>
+        <dl id="stats-summary" class="stats-grid"></dl>
+        <h3 class="stats-panel__sub">Розподіл за категоріями</h3>
+        <dl id="stats-categories" class="stats-grid stats-grid--compact"></dl>
+    </section>
+
     <section id="catalog" aria-labelledby="catalog-heading">
-        <h2 id="catalog-heading">Список пристроїв</h2>
+        <div class="catalog-header">
+            <h2 id="catalog-heading">Список пристроїв</h2>
+            <p id="results-status" class="results-status" aria-live="polite">Знайдено: 12 пристроїв із 12</p>
+        </div>
 
         <noscript>
             <p class="notice">Для перегляду динамічного каталогу пристроїв увімкніть підтримку JavaScript у налаштуваннях браузера.</p>
