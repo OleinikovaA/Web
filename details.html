@@ -3,150 +3,178 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Детальний огляд пристрою в каталозі TechCatalog: характеристики, модифікації та відгуки." />
-    <link rel="icon" href="./favicon.ico" />
+    <meta name="description" content="Детальний опис, характеристики та порівняння модифікацій пристрою у каталозі TechCatalog." />
+    <title>Деталі пристрою — TechCatalog</title>
     <link rel="stylesheet" href="./css/main.css" />
     <script type="module" src="./js/details-page.js"></script>
-    <title>Деталі пристрою — TechCatalog</title>
+    <script type="module" src="./js/feedback.js"></script>
 </head>
 <body class="page">
-<header id="top" class="site-header">
+
+<header class="site-header">
     <div class="site-header__inner">
-        <p class="site-header__brand"><strong>⚡ TechCatalog</strong> — Каталог гаджетів та техніки</p>
-        <nav class="site-nav" aria-label="Основна навігація">
+        <p class="site-header__brand"><strong>&#9889; TechCatalog</strong> — Каталог гаджетів та техніки</p>
+        <nav class="site-nav" aria-label="Головна навігація">
             <ul class="site-nav__list">
-                <li class="site-nav__item"><a class="site-nav__link" href="./index.html">Каталог</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="admin.html">Адміністрування</a></li>
             </ul>
         </nav>
-        <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
-            <input class="site-header__search-input" type="search" name="q" aria-label="Швидкий пошук по каталогу" placeholder="Пошук пристрою..." />
-            <button class="site-header__search-btn" type="submit">Знайти</button>
-        </form>
     </div>
 </header>
 
-<main class="page__main">
+<main id="main-content" class="page__main">
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
         <ol class="breadcrumbs__list">
-            <li class="breadcrumbs__item"><a href="./index.html">Каталог</a></li>
+            <li class="breadcrumbs__item"><a href="index.html">Головна (Каталог)</a></li>
             <li id="breadcrumb-current" class="breadcrumbs__item" aria-current="page">Деталі пристрою</li>
         </ol>
     </nav>
 
-    <p><a href="./index.html#catalog">&larr; Повернутися до каталогу</a></p>
+    <div id="details-root"></div>
 
-    <noscript>
-        <p class="notice">Для перегляду характеристик пристрою увімкніть JavaScript у браузері.</p>
-    </noscript>
+    <section id="feedback-section" aria-labelledby="feedback-heading">
+        <h2 id="feedback-heading">Залишити відгук або замовити консультацію</h2>
 
-    <div id="details-container" class="details-layout"></div>
+        <div id="feedback-error-summary" class="error-summary" tabindex="-1" hidden></div>
 
-    <template id="device-details-template">
-        <h1 class="details-layout__full details-title"></h1>
+        <form id="feedback-form" class="form" action="#feedback-section" method="post">
+            <fieldset class="form__fieldset">
+                <legend class="form__legend">Ваші враження про пристрій</legend>
 
-        <nav class="page-toc details-layout__full" aria-label="На цій сторінці">
-            <p class="page-toc__title"><strong>На цій сторінці:</strong></p>
-            <ul class="page-toc__list">
-                <li class="page-toc__item"><a href="#specs">Основні характеристики</a></li>
-                <li class="page-toc__item"><a href="#overview">Опис пристрою</a></li>
-                <li class="page-toc__item"><a href="#modifications">Порівняння модифікацій</a></li>
-                <li class="page-toc__item"><a href="#feedback">Відгук та консультація</a></li>
-            </ul>
-        </nav>
-
-        <div class="details-hero__media">
-            <figure class="device-figure">
-                <img class="device-card__image" src="" alt="" width="600" height="600" />
-                <figcaption class="device-figure__caption"></figcaption>
-            </figure>
-        </div>
-
-        <section id="specs" class="details-hero__specs" aria-labelledby="specs-heading">
-            <h2 id="specs-heading">Основні характеристики</h2>
-            <dl class="specs-list"></dl>
-        </section>
-
-        <section id="overview" class="details-layout__full" aria-labelledby="overview-heading">
-            <h2 id="overview-heading">Опис пристрою</h2>
-            <p class="prose-block details-overview-text"></p>
-        </section>
-
-        <section id="modifications" class="details-layout__full" aria-labelledby="modifications-heading">
-            <h2 id="modifications-heading">Порівняння модифікацій</h2>
-            <table>
-                <caption>Доступні конфігурації пристрою та їхня вартість</caption>
-                <thead>
-                <tr>
-                    <th scope="col">Модифікація</th>
-                    <th scope="col">Ключова характеристика</th>
-                    <th scope="col">Ціна, грн</th>
-                </tr>
-                </thead>
-                <tbody class="variants-tbody"></tbody>
-            </table>
-        </section>
-
-        <section id="feedback" class="details-layout__full" aria-labelledby="feedback-heading">
-            <h2 id="feedback-heading">Відгук та запит на консультацію</h2>
-            <form id="visitor-feedback-form" class="form form--grid" action="./details.html" method="get">
                 <div class="form__field">
                     <p class="form__group">
-                        <label class="form__label" for="visitor-name">Ваше ім'я:</label>
-                        <input class="form__control" type="text" id="visitor-name" name="visitorName" autocomplete="name" required minlength="2" maxlength="50" />
+                        <label class="form__label" for="fb-email">Електронна пошта:</label>
+                        <input
+                                class="form__control"
+                                type="email"
+                                id="fb-email"
+                                name="email"
+                                required
+                                aria-describedby="fb-email-hint fb-email-error"
+                        />
                     </p>
+                    <p id="fb-email-hint" class="form__hint">Обов’язкове поле у форматі name@example.com.</p>
+                    <p id="fb-email-error" class="form__error"></p>
                 </div>
 
                 <div class="form__field">
                     <p class="form__group">
-                        <label class="form__label" for="visitor-email">Електронна пошта:</label>
-                        <input class="form__control" type="email" id="visitor-email" name="visitorEmail" autocomplete="email" required />
+                        <label class="form__label" for="fb-phone">Телефон (необов’язково):</label>
+                        <input
+                                class="form__control"
+                                type="tel"
+                                id="fb-phone"
+                                name="phone"
+                                pattern="^\+380\d{9}$"
+                                data-pattern-message="Введіть номер телефону у міжнародному форматі +380XXXXXXXXX (12 цифр)."
+                                aria-describedby="fb-phone-hint fb-phone-error"
+                        />
                     </p>
+                    <p id="fb-phone-hint" class="form__hint">Формат: +380XXXXXXXXX (перевіряється, якщо поле заповнено).</p>
+                    <p id="fb-phone-error" class="form__error"></p>
                 </div>
 
-                <div class="form__field form__field--full">
+                <div class="form__field">
                     <p class="form__group">
-                        <label class="form__label" for="interested-mod">Модифікація, що цікавить:</label>
-                        <input class="form__control" type="text" id="interested-mod" name="modification" list="modifications-list" />
-                        <datalist id="modifications-list"></datalist>
+                        <label class="form__label" for="fb-call-time">Зручний час дзвінка (необов’язково):</label>
+                        <input
+                                class="form__control"
+                                type="time"
+                                id="fb-call-time"
+                                name="callTime"
+                                aria-describedby="fb-call-time-hint fb-call-time-error"
+                        />
                     </p>
+                    <p id="fb-call-time-hint" class="form__hint">Робочі години консультантів: з 09:00 до 19:00.</p>
+                    <p id="fb-call-time-error" class="form__error"></p>
                 </div>
 
-                <fieldset class="form__fieldset form__field--full">
-                    <legend class="form__legend">Оцінка пристрою (від 1 до 5)</legend>
-                    <div class="radio-group form__field--full">
-                        <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="1" required /> 1</label>
-                        <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="2" /> 2</label>
-                        <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="3" /> 3</label>
-                        <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="4" /> 4</label>
-                        <label class="form__label--inline"><input class="form__check" type="radio" name="rating" value="5" /> 5</label>
+                <fieldset class="chips-group form__field--full" aria-describedby="rating-error">
+                    <legend class="chips-group__legend">Оцінка пристрою (від 1 до 5)</legend>
+                    <div class="radio-group">
+                        <label class="form__label--inline" for="rating-1">
+                            <input class="form__check" type="radio" id="rating-1" name="rating" value="1" data-group-message="Оберіть оцінку пристрою від 1 до 5." />
+                            <span>1 — Погано</span>
+                        </label>
+                        <label class="form__label--inline" for="rating-2">
+                            <input class="form__check" type="radio" id="rating-2" name="rating" value="2" data-group-message="Оберіть оцінку пристрою від 1 до 5." />
+                            <span>2 — Задовільно</span>
+                        </label>
+                        <label class="form__label--inline" for="rating-3">
+                            <input class="form__check" type="radio" id="rating-3" name="rating" value="3" data-group-message="Оберіть оцінку пристрою від 1 до 5." />
+                            <span>3 — Добре</span>
+                        </label>
+                        <label class="form__label--inline" for="rating-4">
+                            <input class="form__check" type="radio" id="rating-4" name="rating" value="4" data-group-message="Оберіть оцінку пристрою від 1 до 5." />
+                            <span>4 — Дуже добре</span>
+                        </label>
+                        <label class="form__label--inline" for="rating-5">
+                            <input class="form__check" type="radio" id="rating-5" name="rating" value="5" data-group-message="Оберіть оцінку пристрою від 1 до 5." />
+                            <span>5 — Відмінно</span>
+                        </label>
                     </div>
+                    <p id="rating-error" class="form__error"></p>
                 </fieldset>
 
                 <div class="form__field form__field--full">
                     <p class="form__group">
-                        <label class="form__label" for="visitor-comment">Коментар або запитання:</label>
-                        <textarea class="form__control" id="visitor-comment" name="comment" rows="4" cols="45" required minlength="10" maxlength="500"></textarea>
+                        <label class="form__label" for="fb-comment">Текст відгуку або запитання:</label>
+                        <textarea
+                                class="form__control"
+                                id="fb-comment"
+                                name="comment"
+                                rows="4"
+                                required
+                                minlength="10"
+                                maxlength="500"
+                                aria-describedby="fb-comment-hint fb-comment-error"
+                        ></textarea>
                     </p>
+                    <p id="fb-comment-hint" class="form__hint">Щонайменше 10 символів без урахування пробілів на краях.</p>
+                    <p id="fb-comment-error" class="form__error"></p>
                 </div>
 
-                <div class="form__actions">
-                    <button class="btn btn--primary" type="submit">Надіслати відгук</button>
+                <div class="form__field form__field--full">
+                    <p class="form__group">
+                        <label class="form__label--inline" for="fb-consent">
+                            <input
+                                    class="form__check"
+                                    type="checkbox"
+                                    id="fb-consent"
+                                    name="consent"
+                                    required
+                                    data-required-message="Підтвердіть згоду на публікацію відгуку та обробку зазначених контактних даних."
+                                    aria-describedby="fb-consent-error"
+                            />
+                            <span>Погоджуюся на публікацію відгуку в каталозі та обробку моєї електронної пошти</span>
+                        </label>
+                    </p>
+                    <p id="fb-consent-error" class="form__error"></p>
                 </div>
-            </form>
-        </section>
-    </template>
+            </fieldset>
+
+            <div class="form__actions">
+                <button class="btn btn--primary" type="submit">Надіслати відгук</button>
+                <button class="btn btn--secondary" type="reset">Очистити</button>
+            </div>
+
+            <p id="feedback-success-status" class="form__success" aria-live="polite"></p>
+        </form>
+    </section>
 </main>
 
 <footer class="site-footer">
     <div class="site-footer__inner">
-        <p>Контактний email: <a href="mailto:Angel0707@i.ua">Angel0707@i.ua</a></p>
-        <p>&copy; <time datetime="2026">2026</time> TechCatalog — Олейнікова Ангеліна, група ІН-42.</p>
-        <p>
-            <a href="./admin.html">Адміністрування</a> |
-            <a href="#top">Повернутися на початок сторінки</a>
-        </p>
+        <p>&copy; 2026 TechCatalog — навчальний проєкт з дисципліни «Клієнтські технології Web-програмування».</p>
+        <nav aria-label="Додаткова навігація">
+            <a href="index.html">Каталог</a> |
+            <a href="about.html">Про проєкт</a> |
+            <a href="admin.html">Адміністрування</a>
+        </nav>
     </div>
 </footer>
+
 </body>
 </html>
