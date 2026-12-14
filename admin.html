@@ -3,119 +3,94 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Адміністрування каталогу гаджетів TechCatalog: перегляд списку та додавання нового пристрою." />
-    <link rel="icon" href="./favicon.ico" />
-    <link rel="stylesheet" href="./css/main.css" />
+    <meta name="description" content="Адміністративна панель каталогу TechCatalog: перегляд списку гаджетів та додавання нової позиції." />
     <title>Адміністрування каталогу — TechCatalog</title>
+    <link rel="stylesheet" href="./css/main.css" />
+<!--    <script type="module" src="./js/admin-page.js"></script>-->
 </head>
 <body class="page">
-<header id="top" class="site-header">
+
+<header class="site-header">
     <div class="site-header__inner">
-        <p class="site-header__brand"><strong>⚡ TechCatalog</strong> — Каталог гаджетів та техніки</p>
-        <nav class="site-nav" aria-label="Основна навігація">
+        <p class="site-header__brand"><strong>&#9889; TechCatalog</strong> — Каталог гаджетів та техніки</p>
+        <nav class="site-nav" aria-label="Головна навігація">
             <ul class="site-nav__list">
-                <li class="site-nav__item"><a class="site-nav__link" href="./index.html">Каталог</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="admin.html" aria-current="page">Адміністрування</a></li>
             </ul>
         </nav>
-        <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
-            <input class="site-header__search-input" type="search" name="q" aria-label="Швидкий пошук по каталогу" placeholder="Пошук пристрою..." />
-            <button class="site-header__search-btn" type="submit">Знайти</button>
-        </form>
+        <p id="favorites-counter" class="site-header__favorites" aria-live="polite">У вибраному: 0 пристроїв</p>
     </div>
 </header>
 
-<main class="page__main">
-    <h1>Адміністрування каталогу пристроїв</h1>
-    <p class="notice">
-        <strong>Увага:</strong> ця сторінка є навчальною імітацією адміністративного інтерфейсу.
-        У реальному вебзастосунку розмежування прав доступу та остаточна перевірка даних виконуються виключно на стороні сервера.
-    </p>
+<main id="main-content" class="page__main">
+    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a href="index.html">Головна (Каталог)</a></li>
+            <li class="breadcrumbs__item" aria-current="page">Адміністрування</li>
+        </ol>
+    </nav>
 
-    <section aria-labelledby="admin-table-heading">
-        <h2 id="admin-table-heading">Поточні пристрої в каталозі</h2>
+    <h1>Адміністрування каталогу пристроїв</h1>
+
+    <section aria-labelledby="admin-list-heading">
+        <h2 id="admin-list-heading">Поточні позиції у каталозі</h2>
         <table>
-            <caption>Перелік гаджетів каталогу TechCatalog із можлистю переходу до редагування</caption>
+            <caption>Перелік гаджетів для швидкого переходу до редагування</caption>
             <thead>
             <tr>
-                <th scope="col">Назва</th>
+                <th scope="col">ID</th>
+                <th scope="col">Назва пристрою</th>
                 <th scope="col">Категорія</th>
-                <th scope="col">Ціна, грн</th>
+                <th scope="col" class="data-table__num">Ціна, грн</th>
                 <th scope="col">Наявність</th>
                 <th scope="col">Дії</th>
             </tr>
             </thead>
             <tbody>
             <tr>
-                <th scope="row">Apple iPhone 16 Pro</th>
+                <td>d1</td>
+                <td>Apple iPhone 16 Pro</td>
                 <td>Телефон</td>
-                <td class="data-table__num"><data value="54999">54 999</data></td>
-                <td><span class="device-card__status" data-in-stock="true">Є в наявності</span></td>
-                <td>
-                    <div class="table-actions">
-                        <a href="./admin-edit.html">Редагувати</a>
-                        <a href="./details.html">Переглянути</a>
-                    </div>
+                <td class="data-table__num">54 999</td>
+                <td>Є в наявності</td>
+                <td class="table-actions">
+                    <a href="admin-edit.html?id=d1">Редагувати</a>
+                    <a href="details.html?id=d1">Деталі</a>
                 </td>
             </tr>
             <tr>
-                <th scope="row">Apple MacBook Air 13 M3</th>
+                <td>d2</td>
+                <td>Samsung Galaxy S25 Ultra Titanium Black Enterprise Edition 512 GB</td>
+                <td>Телефон</td>
+                <td class="data-table__num">63 999</td>
+                <td>Є в наявності</td>
+                <td class="table-actions">
+                    <a href="admin-edit.html?id=d2">Редагувати</a>
+                    <a href="details.html?id=d2">Деталі</a>
+                </td>
+            </tr>
+            <tr>
+                <td>d3</td>
+                <td>Apple MacBook Air 13 M3</td>
                 <td>Ноутбук</td>
-                <td class="data-table__num"><data value="49500">49 500</data></td>
-                <td><span class="device-card__status" data-in-stock="true">Є в наявності</span></td>
-                <td>
-                    <div class="table-actions">
-                        <a href="./admin-edit.html">Редагувати</a>
-                        <a href="./details.html">Переглянути</a>
-                    </div>
+                <td class="data-table__num">49 500</td>
+                <td>Є в наявності</td>
+                <td class="table-actions">
+                    <a href="admin-edit.html?id=d3">Редагувати</a>
+                    <a href="details.html?id=d3">Деталі</a>
                 </td>
             </tr>
             <tr>
-                <th scope="row">Sony WH-1000XM5</th>
-                <td>Навушники</td>
-                <td class="data-table__num"><data value="13999">13 999</data></td>
-                <td><span class="device-card__status" data-in-stock="true">Є в наявності</span></td>
-                <td>
-                    <div class="table-actions">
-                        <a href="./admin-edit.html">Редагувати</a>
-                        <a href="./details.html">Переглянути</a>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <th scope="row">Garmin Venu 3</th>
+                <td>d7</td>
+                <td>Garmin Venu 3</td>
                 <td>Смарт-годинник</td>
-                <td class="data-table__num"><data value="18499">18 499</data></td>
-                <td><span class="device-card__status" data-in-stock="false">Немає в наявності</span></td>
-                <td>
-                    <div class="table-actions">
-                        <a href="./admin-edit.html">Редагувати</a>
-                        <a href="./details.html">Переглянути</a>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <th scope="row">Samsung Galaxy Tab S9</th>
-                <td>Планшет</td>
-                <td class="data-table__num"><data value="32999">32 999</data></td>
-                <td><span class="device-card__status" data-in-stock="true">Є в наявності</span></td>
-                <td>
-                    <div class="table-actions">
-                        <a href="./admin-edit.html">Редагувати</a>
-                        <a href="./details.html">Переглянути</a>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <th scope="row">JBL Charge 5</th>
-                <td>Акустика</td>
-                <td class="data-table__num"><data value="6499">6 499</data></td>
-                <td><span class="device-card__status" data-in-stock="true">Є в наявності</span></td>
-                <td>
-                    <div class="table-actions">
-                        <a href="./admin-edit.html">Редагувати</a>
-                        <a href="./details.html">Переглянути</a>
-                    </div>
+                <td class="data-table__num">18 499</td>
+                <td>Немає в наявності</td>
+                <td class="table-actions">
+                    <a href="admin-edit.html?id=d7">Редагувати</a>
+                    <a href="details.html?id=d7">Деталі</a>
                 </td>
             </tr>
             </tbody>
@@ -124,157 +99,236 @@
 
     <section aria-labelledby="add-device-heading">
         <h2 id="add-device-heading">Додати новий пристрій</h2>
-        <form id="admin-item-form" class="form" action="./admin.html" method="get">
-            <fieldset class="form__fieldset">
-                <legend class="form__legend">Основні дані пристрою</legend>
 
-                <div class="form__field">
+        <div id="add-error-summary" class="error-summary" tabindex="-1" hidden></div>
+
+        <form id="device-add-form" class="form" action="#add-preview-section" method="post">
+            <fieldset class="form__fieldset">
+                <legend class="form__legend">Основні відомості про пристрій</legend>
+
+                <div class="form__field form__field--full">
                     <p class="form__group">
-                        <label class="form__label" for="device-title">Назва пристрою:</label>
+                        <label class="form__label" for="add-title">Назва пристрою:</label>
                         <input
                                 class="form__control"
                                 type="text"
-                                id="device-title"
+                                id="add-title"
                                 name="title"
                                 required
                                 minlength="3"
                                 maxlength="80"
-                                aria-describedby="title-hint"
+                                aria-describedby="add-title-hint add-title-error"
                         />
                     </p>
-                    <p id="title-hint" class="form__hint">Введіть повну назву моделі від 3 до 80 символів (наприклад, Samsung Galaxy S25 Ultra).</p>
+                    <p id="add-title-hint" class="form__hint">Від 3 до 80 символів без урахування пробілів на краях; назва має бути унікальною.</p>
+                    <p id="add-title-error" class="form__error"></p>
                 </div>
 
                 <div class="form__field">
                     <p class="form__group">
-                        <label class="form__label" for="device-model-code">Код моделі (артикул):</label>
+                        <label class="form__label" for="add-category">Категорія:</label>
+                        <select
+                                class="form__control"
+                                id="add-category"
+                                name="category"
+                                required
+                                aria-describedby="add-category-error"
+                        >
+                            <option value="">— Оберіть категорію —</option>
+                            <option value="Телефон">Телефон</option>
+                            <option value="Ноутбук">Ноутбук</option>
+                            <option value="Навушники">Навушники</option>
+                            <option value="Смарт-годинник">Смарт-годинник</option>
+                            <option value="Планшет">Планшет</option>
+                            <option value="Акустика">Акустика</option>
+                            <option value="Камери">Камери</option>
+                        </select>
+                    </p>
+                    <p id="add-category-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field">
+                    <p class="form__group">
+                        <label class="form__label" for="add-model-code">Код моделі:</label>
                         <input
                                 class="form__control"
                                 type="text"
-                                id="device-model-code"
+                                id="add-model-code"
                                 name="modelCode"
                                 required
-                                pattern="[A-Z]{2}-[0-9]{4}"
-                                aria-describedby="code-hint"
+                                pattern="^[A-Z]{2,4}-\d{3,4}$"
+                                data-pattern-message="Введіть 2–4 великі латинські літери, дефіс і 3–4 цифри (наприклад, IP-1600 або XM-1000)."
+                                aria-describedby="add-model-code-hint add-model-code-error"
                         />
                     </p>
-                    <p id="code-hint" class="form__hint">Формат: дві великі латинські літери, дефіс і чотири цифри (наприклад, AP-1601).</p>
+                    <p id="add-model-code-hint" class="form__hint">Формат: 2–4 великі латинські літери, дефіс і 3–4 цифри (наприклад, IP-1600).</p>
+                    <p id="add-model-code-error" class="form__error"></p>
                 </div>
 
                 <div class="form__field">
                     <p class="form__group">
-                        <label class="form__label" for="device-category">Категорія:</label>
-                        <select class="form__control" id="device-category" name="category" required>
-                            <option value="">— Оберіть категорію —</option>
-                            <option value="smartphone">Телефон</option>
-                            <option value="laptop">Ноутбук</option>
-                            <option value="headphones">Навушники</option>
-                            <option value="smartwatch">Смарт-годинник</option>
-                            <option value="tablet">Планшет</option>
-                            <option value="audio">Акустика</option>
-                        </select>
-                    </p>
-                </div>
-
-                <div class="form__field">
-                    <p class="form__group">
-                        <label class="form__label" for="device-price">Ціна, грн:</label>
+                        <label class="form__label" for="add-price">Ціна, грн:</label>
                         <input
                                 class="form__control"
                                 type="number"
-                                id="device-price"
+                                id="add-price"
                                 name="price"
                                 required
                                 min="1"
                                 max="500000"
                                 step="0.01"
-                                aria-describedby="price-hint"
+                                aria-describedby="add-price-hint add-price-error"
                         />
                     </p>
-                    <p id="price-hint" class="form__hint">Числове значення від 1 до 500 000 грн із точністю до двох знаків після коми.</p>
+                    <p id="add-price-hint" class="form__hint">Від 1 до 500 000 грн із кроком 0.01.</p>
+                    <p id="add-price-error" class="form__error"></p>
                 </div>
 
                 <div class="form__field">
                     <p class="form__group">
-                        <label class="form__label" for="device-release-date">Дата випуску / додавання:</label>
+                        <label class="form__label" for="add-added-at">Дата релізу / додавання:</label>
                         <input
                                 class="form__control"
                                 type="date"
-                                id="device-release-date"
-                                name="releaseDate"
+                                id="add-added-at"
+                                name="addedAt"
                                 required
-                                min="2020-01-01"
-                                max="2027-12-31"
-                                aria-describedby="date-hint"
+                                aria-describedby="add-added-at-hint add-added-at-error"
                         />
                     </p>
-                    <p id="date-hint" class="form__hint">Допустимий діапазон дат: від 01.01.2020 до 31.12.2027.</p>
-                </div>
-            </fieldset>
-
-            <fieldset class="form__fieldset">
-                <legend class="form__legend">Зображення, опис та наявність</legend>
-
-                <div class="form__field form__field--full">
-                    <p class="form__group">
-                        <label class="form__label" for="device-image">Фотографія пристрою:</label>
-                        <input
-                                class="form__control"
-                                type="file"
-                                id="device-image"
-                                name="imageFile"
-                                accept="image/jpeg,image/webp,image/avif"
-                                aria-describedby="image-hint"
-                        />
-                    </p>
-                    <p id="image-hint" class="form__hint">Необов'язково. Допустимі формати: JPEG, WebP або AVIF.</p>
+                    <p id="add-added-at-hint" class="form__hint">Дата не може бути в майбутньому.</p>
+                    <p id="add-added-at-error" class="form__error"></p>
                 </div>
 
-                <div class="form__field form__field--full">
+                <div class="form__field">
                     <p class="form__group">
-                        <label class="form__label" for="device-description">Ключові характеристики та опис:</label>
-                        <textarea
-                                class="form__control"
-                                id="device-description"
-                                name="description"
-                                rows="4"
-                                cols="45"
-                                required
-                                minlength="15"
-                                maxlength="500"
-                                aria-describedby="desc-hint"
-                        ></textarea>
-                    </p>
-                    <p id="desc-hint" class="form__hint">Опишіть параметри екрана, процесора, пам'яті та автономності (від 15 до 500 символів).</p>
-                </div>
-
-                <div class="form__field form__field--full">
-                    <p class="form__group">
-                        <label class="form__label--inline" for="device-in-stock">
-                            <input class="form__check" type="checkbox" id="device-in-stock" name="inStock" value="true" checked />
-                            Є в наявності в каталозі
+                        <label class="form__label--inline" for="add-in-stock">
+                            <input
+                                    class="form__check"
+                                    type="checkbox"
+                                    id="add-in-stock"
+                                    name="inStock"
+                                    aria-describedby="add-in-stock-error"
+                            />
+                            <span>Є в наявності на складі</span>
                         </label>
                     </p>
+                    <p id="add-in-stock-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field">
+                    <p class="form__group">
+                        <label class="form__label" for="add-warranty">Гарантія, міс.:</label>
+                        <input
+                                class="form__control"
+                                type="number"
+                                id="add-warranty"
+                                name="warrantyMonths"
+                                min="1"
+                                max="60"
+                                step="1"
+                                aria-describedby="add-warranty-hint add-warranty-error"
+                        />
+                    </p>
+                    <p id="add-warranty-hint" class="form__hint">Обов’язково (1–60 міс.), якщо товар є в наявності.</p>
+                    <p id="add-warranty-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field form__field--full">
+                    <p class="form__group">
+                        <label class="form__label" for="add-specs">Короткі характеристики:</label>
+                        <input
+                                class="form__control"
+                                type="text"
+                                id="add-specs"
+                                name="specs"
+                                required
+                                minlength="10"
+                                maxlength="200"
+                                aria-describedby="add-specs-hint add-specs-error"
+                        />
+                    </p>
+                    <p id="add-specs-hint" class="form__hint">Від 10 до 200 символів (дисплей, чип, пам’ять, автономність).</p>
+                    <p id="add-specs-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field form__field--full">
+                    <p class="form__group">
+                        <label class="form__label" for="add-summary">Детальний опис пристрою:</label>
+                        <textarea
+                                class="form__control"
+                                id="add-summary"
+                                name="summary"
+                                rows="4"
+                                required
+                                minlength="20"
+                                maxlength="600"
+                                aria-describedby="add-summary-hint add-summary-error"
+                        ></textarea>
+                    </p>
+                    <p id="add-summary-hint" class="form__hint">Від 20 до 600 символів без урахування пробілів на краях.</p>
+                    <p id="add-summary-error" class="form__error"></p>
                 </div>
             </fieldset>
 
             <div class="form__actions">
-                <button class="btn btn--primary" type="submit">Додати</button>
-                <button class="btn btn--secondary" type="reset">Очистити</button>
+                <button class="btn btn--primary" type="submit">Створити позицію</button>
+                <button class="btn btn--secondary" type="reset">Очистити форму</button>
             </div>
         </form>
+
+        <section id="add-preview-section" class="preview-panel" aria-labelledby="add-preview-heading" hidden>
+            <h3 id="add-preview-heading">Попередній перегляд створеної позиції</h3>
+            <ul id="add-preview-list" class="catalog-list"></ul>
+            <h4>Об’єкт моделі у форматі JSON (для надсилання на сервер у ЛР № 15)</h4>
+            <pre id="add-preview-json" class="json-preview"></pre>
+        </section>
+
+        <template id="device-card-template">
+            <li class="catalog-list__item">
+                <article class="device-card">
+                    <div class="device-card__meta">
+                        <span class="device-card__badge"></span>
+                        <span class="device-card__status"></span>
+                    </div>
+                    <h3 class="device-card__title"><a href="#"></a></h3>
+                    <img class="device-card__image" src="./assets/img/phone.jpg" alt="" width="300" height="300" />
+                    <p class="device-card__specs">
+                        <strong>Характеристики:</strong>
+                        <span class="device-card__specs-text"></span>
+                        <time class="device-card__date" datetime="1970-01-01"></time>
+                    </p>
+                    <div class="device-card__desc-block">
+                        <button class="btn btn--secondary btn--small" type="button" data-action="toggle-description" aria-expanded="false">
+                            Показати опис
+                        </button>
+                        <p class="device-card__summary" hidden></p>
+                    </div>
+                    <footer class="device-card__footer">
+                        <data class="device-card__price" value="0"></data>
+                        <div class="device-card__controls">
+                            <button class="btn btn--secondary btn--small" type="button" data-action="favorite" aria-pressed="false">
+                                &#9734; У вибране
+                            </button>
+                            <a class="device-card__details-link" href="#">Детальніше &rarr;</a>
+                        </div>
+                    </footer>
+                </article>
+            </li>
+        </template>
     </section>
 </main>
 
 <footer class="site-footer">
     <div class="site-footer__inner">
-        <p>Контактний email: <a href="mailto:Angel0707@i.ua">Angel0707@i.ua</a></p>
-        <p>&copy; <time datetime="2026">2026</time> TechCatalog — Олейнікова Ангеліна, група ІН-42.</p>
-        <p>
-            <a href="./admin.html" aria-current="page">Адміністрування</a> |
-            <a href="#top">Повернутися на початок сторінки</a>
-        </p>
+        <p>&copy; 2026 TechCatalog — навчальний проєкт з дисципліни «Клієнтські технології Web-програмування».</p>
+        <nav aria-label="Додаткова навігація">
+            <a href="index.html">Каталог</a> |
+            <a href="about.html">Про проєкт</a> |
+            <a href="admin.html">Адміністрування</a>
+        </nav>
     </div>
 </footer>
+
 </body>
 </html>
