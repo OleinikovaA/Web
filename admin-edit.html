@@ -3,196 +3,277 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Редагування характеристик та вартості пристрою Apple iPhone 16 Pro в каталозі TechCatalog." />
-    <link rel="icon" href="./favicon.ico" />
+    <meta name="description" content="Редагування картки пристрою у каталозі TechCatalog." />
+    <title>Редагування пристрою — TechCatalog</title>
     <link rel="stylesheet" href="./css/main.css" />
-    <title>Редагування: Apple iPhone 16 Pro — TechCatalog</title>
+    <script type="module" src="./js/admin-edit-page.js"></script>
 </head>
 <body class="page">
-<header id="top" class="site-header">
+
+<header class="site-header">
     <div class="site-header__inner">
-        <p class="site-header__brand"><strong>⚡ TechCatalog</strong> — Каталог гаджетів та техніки</p>
-        <nav class="site-nav" aria-label="Основна навігація">
+        <p class="site-header__brand"><strong>&#9889; TechCatalog</strong> — Каталог гаджетів та техніки</p>
+        <nav class="site-nav" aria-label="Головна навігація">
             <ul class="site-nav__list">
-                <li class="site-nav__item"><a class="site-nav__link" href="./index.html">Каталог</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="admin.html">Адміністрування</a></li>
             </ul>
         </nav>
-        <form class="site-header__search" action="./index.html#catalog" method="get" role="search">
-            <input class="site-header__search-input" type="search" name="q" aria-label="Швидкий пошук по каталогу" placeholder="Пошук пристрою..." />
-            <button class="site-header__search-btn" type="submit">Знайти</button>
-        </form>
     </div>
 </header>
 
-<main class="page__main">
+<main id="main-content" class="page__main">
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
         <ol class="breadcrumbs__list">
-            <li class="breadcrumbs__item"><a href="./admin.html">Адміністрування</a></li>
-            <li class="breadcrumbs__item" aria-current="page">Редагування: Apple iPhone 16 Pro</li>
+            <li class="breadcrumbs__item"><a href="index.html">Головна (Каталог)</a></li>
+            <li class="breadcrumbs__item"><a href="admin.html">Адміністрування</a></li>
+            <li class="breadcrumbs__item" aria-current="page">Редагування пристрою</li>
         </ol>
     </nav>
 
-    <p><a href="./admin.html">&larr; Повернутися до адміністрування</a></p>
+    <h1>Редагування параметрів пристрою</h1>
 
-    <h1>Редагування пристрою: Apple iPhone 16 Pro</h1>
+    <section id="edit-not-found" class="notice" aria-labelledby="edit-not-found-heading" hidden>
+        <h2 id="edit-not-found-heading">Позицію для редагування не знайдено</h2>
+        <p>Пристрій із вказаним ідентифікатором відсутній у каталозі або параметр <span class="u-code">id</span> не передано.</p>
+        <p><a class="btn btn--primary" href="admin.html">&larr; Повернутися до списку пристроїв</a></p>
+    </section>
 
-    <form id="admin-edit-form" class="form" action="./admin.html" method="get">
-        <input type="hidden" name="id" value="device-1" />
+    <section id="edit-form-container" aria-labelledby="edit-form-heading">
+        <h2 id="edit-form-heading">Дані обраної позиції</h2>
 
-        <fieldset class="form__fieldset">
-            <legend class="form__legend">Основні дані пристрою</legend>
+        <div id="edit-error-summary" class="error-summary" tabindex="-1" hidden></div>
 
-            <div class="form__field">
-                <p class="form__group">
-                    <label class="form__label" for="edit-title">Назва пристрою:</label>
-                    <input
-                            class="form__control"
-                            type="text"
-                            id="edit-title"
-                            name="title"
-                            value="Apple iPhone 16 Pro"
-                            required
-                            minlength="3"
-                            maxlength="80"
-                            aria-describedby="edit-title-hint"
-                    />
-                </p>
-                <p id="edit-title-hint" class="form__hint">Введіть повну назву моделі від 3 до 80 символів.</p>
+        <form id="device-edit-form" class="form" action="#edit-preview-section" method="post">
+            <input type="hidden" id="edit-id" name="id" />
+
+            <fieldset class="form__fieldset">
+                <legend class="form__legend">Редагування характеристик</legend>
+
+                <div class="form__field form__field--full">
+                    <p class="form__group">
+                        <label class="form__label" for="edit-title">Назва пристрою:</label>
+                        <input
+                                class="form__control"
+                                type="text"
+                                id="edit-title"
+                                name="title"
+                                required
+                                minlength="3"
+                                maxlength="80"
+                                aria-describedby="edit-title-hint edit-title-error"
+                        />
+                    </p>
+                    <p id="edit-title-hint" class="form__hint">Від 3 до 80 символів; поточна позиція не вважається дублікатом самої себе.</p>
+                    <p id="edit-title-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field">
+                    <p class="form__group">
+                        <label class="form__label" for="edit-category">Категорія:</label>
+                        <select
+                                class="form__control"
+                                id="edit-category"
+                                name="category"
+                                required
+                                aria-describedby="edit-category-error"
+                        >
+                            <option value="Телефон">Телефон</option>
+                            <option value="Ноутбук">Ноутбук</option>
+                            <option value="Навушники">Навушники</option>
+                            <option value="Смарт-годинник">Смарт-годинник</option>
+                            <option value="Планшет">Планшет</option>
+                            <option value="Акустика">Акустика</option>
+                            <option value="Камери">Камери</option>
+                        </select>
+                    </p>
+                    <p id="edit-category-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field">
+                    <p class="form__group">
+                        <label class="form__label" for="edit-model-code">Код моделі:</label>
+                        <input
+                                class="form__control"
+                                type="text"
+                                id="edit-model-code"
+                                name="modelCode"
+                                required
+                                pattern="^[A-Z]{2,4}-\d{3,4}$"
+                                data-pattern-message="Введіть 2–4 великі латинські літери, дефіс і 3–4 цифри (наприклад, IP-1600)."
+                                aria-describedby="edit-model-code-hint edit-model-code-error"
+                        />
+                    </p>
+                    <p id="edit-model-code-hint" class="form__hint">Формат: 2–4 великі латинські літери, дефіс і 3–4 цифри.</p>
+                    <p id="edit-model-code-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field">
+                    <p class="form__group">
+                        <label class="form__label" for="edit-price">Ціна, грн:</label>
+                        <input
+                                class="form__control"
+                                type="number"
+                                id="edit-price"
+                                name="price"
+                                required
+                                min="1"
+                                max="500000"
+                                step="0.01"
+                                aria-describedby="edit-price-hint edit-price-error"
+                        />
+                    </p>
+                    <p id="edit-price-hint" class="form__hint">Від 1 до 500 000 грн із кроком 0.01.</p>
+                    <p id="edit-price-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field">
+                    <p class="form__group">
+                        <label class="form__label" for="edit-added-at">Дата релізу / додавання:</label>
+                        <input
+                                class="form__control"
+                                type="date"
+                                id="edit-added-at"
+                                name="addedAt"
+                                required
+                                aria-describedby="edit-added-at-hint edit-added-at-error"
+                        />
+                    </p>
+                    <p id="edit-added-at-hint" class="form__hint">Дата не може бути в майбутньому.</p>
+                    <p id="edit-added-at-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field">
+                    <p class="form__group">
+                        <label class="form__label--inline" for="edit-in-stock">
+                            <input
+                                    class="form__check"
+                                    type="checkbox"
+                                    id="edit-in-stock"
+                                    name="inStock"
+                                    aria-describedby="edit-in-stock-error"
+                            />
+                            <span>Є в наявності на складі</span>
+                        </label>
+                    </p>
+                    <p id="edit-in-stock-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field">
+                    <p class="form__group">
+                        <label class="form__label" for="edit-warranty">Гарантія, міс.:</label>
+                        <input
+                                class="form__control"
+                                type="number"
+                                id="edit-warranty"
+                                name="warrantyMonths"
+                                min="1"
+                                max="60"
+                                step="1"
+                                aria-describedby="edit-warranty-hint edit-warranty-error"
+                        />
+                    </p>
+                    <p id="edit-warranty-hint" class="form__hint">Обов’язково (1–60 міс.), якщо товар є в наявності.</p>
+                    <p id="edit-warranty-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field form__field--full">
+                    <p class="form__group">
+                        <label class="form__label" for="edit-specs">Короткі характеристики:</label>
+                        <input
+                                class="form__control"
+                                type="text"
+                                id="edit-specs"
+                                name="specs"
+                                required
+                                minlength="10"
+                                maxlength="200"
+                                aria-describedby="edit-specs-hint edit-specs-error"
+                        />
+                    </p>
+                    <p id="edit-specs-hint" class="form__hint">Від 10 до 200 символів.</p>
+                    <p id="edit-specs-error" class="form__error"></p>
+                </div>
+
+                <div class="form__field form__field--full">
+                    <p class="form__group">
+                        <label class="form__label" for="edit-summary">Детальний опис пристрою:</label>
+                        <textarea
+                                class="form__control"
+                                id="edit-summary"
+                                name="summary"
+                                rows="4"
+                                required
+                                minlength="20"
+                                maxlength="600"
+                                aria-describedby="edit-summary-hint edit-summary-error"
+                        ></textarea>
+                    </p>
+                    <p id="edit-summary-hint" class="form__hint">Від 20 до 600 символів.</p>
+                    <p id="edit-summary-error" class="form__error"></p>
+                </div>
+            </fieldset>
+
+            <div class="form__actions">
+                <button class="btn btn--primary" type="submit">Зберегти зміни</button>
+                <button class="btn btn--secondary" type="reset">Скасувати зміни</button>
+                <a class="btn btn--secondary" href="admin.html">Назад до списку</a>
             </div>
+        </form>
 
-            <div class="form__field">
-                <p class="form__group">
-                    <label class="form__label" for="edit-model-code">Код моделі (артикул):</label>
-                    <input
-                            class="form__control"
-                            type="text"
-                            id="edit-model-code"
-                            name="modelCode"
-                            value="AP-1601"
-                            required
-                            pattern="[A-Z]{2}-[0-9]{4}"
-                            aria-describedby="edit-code-hint"
-                    />
-                </p>
-                <p id="edit-code-hint" class="form__hint">Формат: дві великі латинські літери, дефіс і чотири цифри (наприклад, AP-1601).</p>
-            </div>
+        <section id="edit-preview-section" class="preview-panel" aria-labelledby="edit-preview-heading" hidden>
+            <h3 id="edit-preview-heading">Попередній перегляд оновленої позиції</h3>
+            <ul id="edit-preview-list" class="catalog-list"></ul>
+            <h4>Оновлений об’єкт моделі у форматі JSON</h4>
+            <pre id="edit-preview-json" class="json-preview"></pre>
+        </section>
 
-            <div class="form__field">
-                <p class="form__group">
-                    <label class="form__label" for="edit-category">Категорія:</label>
-                    <select class="form__control" id="edit-category" name="category" required>
-                        <option value="">— Оберіть категорію —</option>
-                        <option value="smartphone" selected>Телефон</option>
-                        <option value="laptop">Ноутбук</option>
-                        <option value="headphones">Навушники</option>
-                        <option value="smartwatch">Смарт-годинник</option>
-                        <option value="tablet">Планшет</option>
-                        <option value="audio">Акустика</option>
-                    </select>
-                </p>
-            </div>
-
-            <div class="form__field">
-                <p class="form__group">
-                    <label class="form__label" for="edit-price">Ціна, грн:</label>
-                    <input
-                            class="form__control"
-                            type="number"
-                            id="edit-price"
-                            name="price"
-                            value="54999.00"
-                            required
-                            min="1"
-                            max="500000"
-                            step="0.01"
-                            aria-describedby="edit-price-hint"
-                    />
-                </p>
-                <p id="edit-price-hint" class="form__hint">Числове значення від 1 до 500 000 грн із точністю до двох знаків після коми.</p>
-            </div>
-
-            <div class="form__field">
-                <p class="form__group">
-                    <label class="form__label" for="edit-release-date">Дата випуску / додавання:</label>
-                    <input
-                            class="form__control"
-                            type="date"
-                            id="edit-release-date"
-                            name="releaseDate"
-                            value="2024-09-20"
-                            required
-                            min="2020-01-01"
-                            max="2027-12-31"
-                            aria-describedby="edit-date-hint"
-                    />
-                </p>
-                <p id="edit-date-hint" class="form__hint">Допустимий діапазон дат: від 01.01.2020 до 31.12.2027.</p>
-            </div>
-        </fieldset>
-
-        <fieldset class="form__fieldset">
-            <legend class="form__legend">Зображення, опис та наявність</legend>
-
-            <div class="form__field form__field--full">
-                <p class="form__group">
-                    <label class="form__label" for="edit-image">Оновити фотографію пристрою:</label>
-                    <input
-                            class="form__control"
-                            type="file"
-                            id="edit-image"
-                            name="imageFile"
-                            accept="image/jpeg,image/webp,image/avif"
-                            aria-describedby="edit-image-hint"
-                    />
-                </p>
-                <p id="edit-image-hint" class="form__hint">Поточне фото: phone.jpg. Залиште поле порожнім, якщо змінювати не потрібно.</p>
-            </div>
-
-            <div class="form__field form__field--full">
-                <p class="form__group">
-                    <label class="form__label" for="edit-description">Ключові характеристики та опис:</label>
-                    <textarea
-                            class="form__control"
-                            id="edit-description"
-                            name="description"
-                            rows="4"
-                            cols="45"
-                            required
-                            minlength="15"
-                            maxlength="500"
-                            aria-describedby="edit-desc-hint"
-                    >Екран 6.3" OLED 120 Гц, чип A18 Pro, 256 ГБ пам'яті, камера 48 Мп. Флагманський смартфон із титановою рамкою та записом відео 4K 120 к/с.</textarea>
-                </p>
-                <p id="edit-desc-hint" class="form__hint">Опишіть параметри екрана, процесора, пам'яті та автономності (від 15 до 500 символів).</p>
-            </div>
-
-            <div class="form__field form__field--full">
-                <p class="form__group">
-                    <label class="form__label--inline" for="edit-in-stock">
-                        <input class="form__check" type="checkbox" id="edit-in-stock" name="inStock" value="true" checked />
-                        Є в наявності в каталозі
-                    </label>
-                </p>
-            </div>
-        </fieldset>
-
-        <div class="form__actions">
-            <button class="btn btn--primary" type="submit">Зберегти зміни</button>
-            <button class="btn btn--secondary" type="reset">Скасувати зміни</button>
-        </div>
-    </form>
+        <template id="device-card-template">
+            <li class="catalog-list__item">
+                <article class="device-card">
+                    <div class="device-card__meta">
+                        <span class="device-card__badge"></span>
+                        <span class="device-card__status"></span>
+                    </div>
+                    <h3 class="device-card__title"><a href="#"></a></h3>
+                    <img class="device-card__image" src="./assets/img/phone.jpg" alt="" width="300" height="300" />
+                    <p class="device-card__specs">
+                        <strong>Характеристики:</strong>
+                        <span class="device-card__specs-text"></span>
+                        <time class="device-card__date" datetime="1970-01-01"></time>
+                    </p>
+                    <div class="device-card__desc-block">
+                        <button class="btn btn--secondary btn--small" type="button" data-action="toggle-description" aria-expanded="false">
+                            Показати опис
+                        </button>
+                        <p class="device-card__summary" hidden></p>
+                    </div>
+                    <footer class="device-card__footer">
+                        <data class="device-card__price" value="0"></data>
+                        <div class="device-card__controls">
+                            <button class="btn btn--secondary btn--small" type="button" data-action="favorite" aria-pressed="false">
+                                &#9734; У вибране
+                            </button>
+                            <a class="device-card__details-link" href="#">Детальніше &rarr;</a>
+                        </div>
+                    </footer>
+                </article>
+            </li>
+        </template>
+    </section>
 </main>
 
 <footer class="site-footer">
     <div class="site-footer__inner">
-        <p>Контактний email: <a href="mailto:Angel0707@i.ua">Angel0707@i.ua</a></p>
-        <p>&copy; <time datetime="2026">2026</time> TechCatalog — Олейнікова Ангеліна, група ІН-42.</p>
-        <p>
-            <a href="./admin.html">Адміністрування</a> |
-            <a href="#top">Повернутися на початок сторінки</a>
-        </p>
+        <p>&copy; 2026 TechCatalog — навчальний проєкт з дисципліни «Клієнтські технології Web-програмування».</p>
+        <nav aria-label="Додаткова навігація">
+            <a href="index.html">Каталог</a> |
+            <a href="about.html">Про проєкт</a> |
+            <a href="admin.html">Адміністрування</a>
+        </nav>
     </div>
 </footer>
+
 </body>
 </html>
